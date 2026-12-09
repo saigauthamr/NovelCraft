@@ -93,6 +93,14 @@ cd frontend && npm test && npm run build     # Frontend Vitest suite + productio
 
 ---
 
+## History
+
+NovelCraft began as **Novelforge**, my entry in the [Global AI Hackathon Series with Qwen Cloud](https://qwencloud-hackathon.devpost.com/). That version was built on LangGraph and ran on Qwen 3.6.
+
+I developed it further in a private workspace and renamed it NovelCraft. It was published here in December 2026 as a v1 release, so this repository's commit history starts at that release and does not include the earlier development.
+
+---
+
 ## License
 
 Apache License 2.0.
