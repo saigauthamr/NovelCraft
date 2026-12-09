@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novelcraft"
+version = "0.1.0"
+description = "Self-hosted novel-writing assistant powered by LangGraph and Neo4j (DozerDB)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.20.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "langchain-anthropic>=0.3.0",
+    "langchain-core>=0.3.30",
+    "langchain-google-genai>=2.0.0",
+    "langchain-ollama>=0.2.0",
+    "langchain-openai>=0.3.0",
+    "langfuse>=3.0.0",
+    "langgraph>=0.3.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+    "neo4j>=5.27.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.2",
+    "sse-starlette>=2.2.0",
+    "tiktoken>=0.8.0",
+    "typer>=0.15.0",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[project.scripts]
+novelcraft = "novelcraft.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novelcraft"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "neo4j: integration tests requiring a live DozerDB/Neo4j instance",
+    "live_eval: opt-in live LLM evaluation smoke tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

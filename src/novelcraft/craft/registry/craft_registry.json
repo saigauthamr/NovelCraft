@@ -1,0 +1,3815 @@
+{
+  "check_count": 259,
+  "checks": {
+    "character.arc.01": {
+      "framework": "character-arc-types",
+      "id": "character.arc.01",
+      "prompt": "Does the reader see the flaw hurting the character before the lesson arrives?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "character.arc.01"
+    },
+    "character.arc.02": {
+      "framework": "character-arc-types",
+      "id": "character.arc.02",
+      "prompt": "Is the decisive choice explained by who the character has become, not by how many times they have tried?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "character.arc.02"
+    },
+    "character.arc.03": {
+      "framework": "character-arc-types",
+      "id": "character.arc.03",
+      "prompt": "In a downward arc, does the character know the flaw at the key moment? Constant arrogance that simply causes failure is a different, weaker shape.",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "character.arc.03"
+    },
+    "character.arc.04": {
+      "framework": "character-arc-types",
+      "id": "character.arc.04",
+      "prompt": "Can you name which of the four shapes each major character is on, or say that they have none?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "character.arc.04"
+    },
+    "character.background.01": {
+      "framework": "character-writing-unfamiliar-backgrounds",
+      "id": "character.background.01",
+      "prompt": "Does the character have a goal and personality apart from the background?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.background.01"
+    },
+    "character.background.02": {
+      "framework": "character-writing-unfamiliar-backgrounds",
+      "id": "character.background.02",
+      "prompt": "Could any trait be swapped for a cliche from media? If so, replace it.",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.background.02"
+    },
+    "character.background.03": {
+      "framework": "character-writing-unfamiliar-backgrounds",
+      "id": "character.background.03",
+      "prompt": "Are other members of the group shown with variety, if they appear?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.background.03"
+    },
+    "character.background.04": {
+      "framework": "character-writing-unfamiliar-backgrounds",
+      "id": "character.background.04",
+      "prompt": "Is the thing that makes the character different treated as a source of skill and difficulty, not just a label?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.background.04"
+    },
+    "character.capability.01": {
+      "framework": "character-capability-design",
+      "id": "character.capability.01",
+      "prompt": "Name the one or two things this character does better than anyone else in the story. Where does the plot use them?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.capability.01"
+    },
+    "character.capability.02": {
+      "framework": "character-capability-design",
+      "id": "character.capability.02",
+      "prompt": "Name two things they do badly. Where does the plot punish that?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.capability.02"
+    },
+    "character.capability.03": {
+      "framework": "character-capability-design",
+      "id": "character.capability.03",
+      "prompt": "If the character fails nothing, where would a reader worry?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.capability.03"
+    },
+    "character.dialogue.01": {
+      "framework": "character-floating-outline-for-dialogue",
+      "id": "character.dialogue.01",
+      "prompt": "Can you say in one sentence what each speaker wants from the other?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "character.dialogue.01"
+    },
+    "character.dialogue.02": {
+      "framework": "character-floating-outline-for-dialogue",
+      "id": "character.dialogue.02",
+      "prompt": "Does the refusal, or the compromise, come from the character's own nature, so a different character would have answered differently?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.dialogue.02"
+    },
+    "character.dialogue.03": {
+      "framework": "character-floating-outline-for-dialogue",
+      "id": "character.dialogue.03",
+      "prompt": "Does each reveal about a character come through what they say and how they push, not through the narrator explaining?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.dialogue.03"
+    },
+    "character.dialogue.04": {
+      "framework": "character-floating-outline-for-dialogue",
+      "id": "character.dialogue.04",
+      "prompt": "Is there something here for a side character to do beyond listening?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "character.dialogue.04"
+    },
+    "character.entry.01": {
+      "framework": "character-first-entry",
+      "id": "character.entry.01",
+      "prompt": "At first entry, has the prose shown the character's role or identity, or has only the author known it?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.entry.01"
+    },
+    "character.entry.02": {
+      "framework": "character-first-entry",
+      "id": "character.entry.02",
+      "prompt": "Is the character's link to the current event or to the viewpoint character clear?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.entry.02"
+    },
+    "character.entry.03": {
+      "framework": "character-first-entry",
+      "id": "character.entry.03",
+      "prompt": "Does the reader get a first impression the viewpoint character would actually form?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.entry.03"
+    },
+    "character.entry.04": {
+      "framework": "character-first-entry",
+      "id": "character.entry.04",
+      "prompt": "For a villain, love interest, rival, or core ally: is there at least one recognizable trait (appearance, clothing, posture, voice, a habitual gesture, or how others react)?",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.entry.04"
+    },
+    "character.entry.05": {
+      "framework": "character-first-entry",
+      "id": "character.entry.05",
+      "prompt": "Is anything about this character, their place, or their relationships assumed because the author knows it, and not shown?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.entry.05"
+    },
+    "character.iconic.01": {
+      "framework": "character-iconic-characters",
+      "id": "character.iconic.01",
+      "prompt": "Can a new reader start with this installment and follow the character? If yes, the traits are stable and clear enough.",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "character.iconic.01"
+    },
+    "character.iconic.02": {
+      "framework": "character-iconic-characters",
+      "id": "character.iconic.02",
+      "prompt": "Is the tension coming from a capable opponent or a real cost? If neither, the story has no engine, since the arc was removed.",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "character.iconic.02"
+    },
+    "character.iconic.03": {
+      "framework": "character-iconic-characters",
+      "id": "character.iconic.03",
+      "prompt": "Is any small arc inside this one story kept from becoming central to who the character is?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "character.iconic.03"
+    },
+    "character.iconic.04": {
+      "framework": "character-iconic-characters",
+      "id": "character.iconic.04",
+      "prompt": "Is the lead memorable through a clear trait, voice, or signature skill?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.iconic.04"
+    },
+    "character.motivation.01": {
+      "framework": "character-motivation-discovery-questions",
+      "id": "character.motivation.01",
+      "prompt": "Can you name what the character wants, why they cannot have it, what they need, and what they must sacrifice?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.motivation.01"
+    },
+    "character.motivation.02": {
+      "framework": "character-motivation-discovery-questions",
+      "id": "character.motivation.02",
+      "prompt": "Does each choice on the page follow the pattern of those answers, and where it breaks, does the text show why?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.motivation.02"
+    },
+    "character.motivation.03": {
+      "framework": "character-motivation-discovery-questions",
+      "id": "character.motivation.03",
+      "prompt": "Do at least two of the character's answers conflict, giving scenes something to turn on?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.motivation.03"
+    },
+    "character.presenting.01": {
+      "framework": "character-presenting-a-character",
+      "id": "character.presenting.01",
+      "prompt": "Can you name the character's motivation, how their personality goes after it, and what they will give up for it?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.presenting.01"
+    },
+    "character.presenting.02": {
+      "framework": "character-presenting-a-character",
+      "id": "character.presenting.02",
+      "prompt": "Does any character state their own motive to someone who already knows it?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.presenting.02"
+    },
+    "character.presenting.03": {
+      "framework": "character-presenting-a-character",
+      "id": "character.presenting.03",
+      "prompt": "With dialogue tags and setting removed, could a reader tell who is speaking from the lines alone?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.presenting.03"
+    },
+    "character.presenting.04": {
+      "framework": "character-presenting-a-character",
+      "id": "character.presenting.04",
+      "prompt": "Does each quirk reinforce a core trait, instead of sitting on top of it?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.presenting.04"
+    },
+    "character.proactive.01": {
+      "framework": "character-proactivity-toolkit",
+      "id": "character.proactive.01",
+      "prompt": "What does the character want in their first scene, and does an action follow from it?",
+      "stage_tags": [
+        "story-check",
+        "story-continue"
+      ],
+      "title": "character.proactive.01"
+    },
+    "character.proactive.02": {
+      "framework": "character-proactivity-toolkit",
+      "id": "character.proactive.02",
+      "prompt": "If the character reads as wooden, has the reader been shown what they want before the dialogue is blamed?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.proactive.02"
+    },
+    "character.proactive.03": {
+      "framework": "character-proactivity-toolkit",
+      "id": "character.proactive.03",
+      "prompt": "For a reluctant hero, where does the push land, and what small act of initiative comes before it?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "character.proactive.03"
+    },
+    "character.proactive.04": {
+      "framework": "character-proactivity-toolkit",
+      "id": "character.proactive.04",
+      "prompt": "Is the villain driving events while the hero only reacts?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "character.proactive.04"
+    },
+    "character.proactive.05": {
+      "framework": "character-proactivity-toolkit",
+      "id": "character.proactive.05",
+      "prompt": "When a motivation changes, is the new one established on the page?",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.proactive.05"
+    },
+    "character.relatable.01": {
+      "framework": "character-relatability-toolkit",
+      "id": "character.relatable.01",
+      "prompt": "Within the first chapters, what does the reader learn that makes them like or pity this character?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "character.relatable.01"
+    },
+    "character.relatable.02": {
+      "framework": "character-relatability-toolkit",
+      "id": "character.relatable.02",
+      "prompt": "Does a trait carry the reader's sympathy, or is the narration telling them to feel it?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "character.relatable.02"
+    },
+    "character.relatable.03": {
+      "framework": "character-relatability-toolkit",
+      "id": "character.relatable.03",
+      "prompt": "Is the likeable trait shown by action?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "character.relatable.03"
+    },
+    "character.scales.01": {
+      "framework": "character-proactive-relatable-capable",
+      "id": "character.scales.01",
+      "prompt": "Place the character low, middle, or high on proactive, relatable, and capable, per domain where it matters.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.scales.01"
+    },
+    "character.scales.02": {
+      "framework": "character-proactive-relatable-capable",
+      "id": "character.scales.02",
+      "prompt": "Which scale is lowest? A passive character needs a want and a first action, a cold one a reason to be liked, an unimpressive one something they are visibly good at.",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.scales.02"
+    },
+    "character.scales.03": {
+      "framework": "character-proactive-relatable-capable",
+      "id": "character.scales.03",
+      "prompt": "Which scale does the character's arc move along, and is the movement shown on the page?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-steer",
+        "story-cast"
+      ],
+      "title": "character.scales.03"
+    },
+    "character.scales.04": {
+      "framework": "character-proactive-relatable-capable",
+      "id": "character.scales.04",
+      "prompt": "Is any character high on all three scales with nowhere left to go?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.scales.04"
+    },
+    "character.trait.01": {
+      "framework": "character-overused-trait-trap",
+      "id": "character.trait.01",
+      "prompt": "List the traits the reader has seen for each recurring character. How many scenes in a row has one trait been the driver?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "character.trait.01"
+    },
+    "character.trait.02": {
+      "framework": "character-overused-trait-trap",
+      "id": "character.trait.02",
+      "prompt": "What else does this character want, and has it ever competed with the trait?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "character.trait.02"
+    },
+    "character.trait.03": {
+      "framework": "character-overused-trait-trap",
+      "id": "character.trait.03",
+      "prompt": "Could the trait be absent from a scene without breaking the character? If not, the trait is carrying too much.",
+      "stage_tags": [
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.trait.03"
+    },
+    "character.villain.01": {
+      "framework": "character-villain-and-antihero-patterns",
+      "id": "character.villain.01",
+      "prompt": "Where does the villain sit on each scale? If low on proactive, why would they threaten anyone?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.villain.01"
+    },
+    "character.villain.02": {
+      "framework": "character-villain-and-antihero-patterns",
+      "id": "character.villain.02",
+      "prompt": "Does the reader understand any of the villain's want?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.villain.02"
+    },
+    "character.villain.03": {
+      "framework": "character-villain-and-antihero-patterns",
+      "id": "character.villain.03",
+      "prompt": "For an antihero, who is worse than them, and does the story show it?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.villain.03"
+    },
+    "character.weakness.01": {
+      "framework": "character-flaws-restrictions-limitations",
+      "id": "character.weakness.01",
+      "prompt": "For each weakness, is it a flaw, a restriction, or a limitation, and is it handled that way: an arc for a flaw, pressure scenes for a restriction, ingenuity for a limitation?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.weakness.01"
+    },
+    "character.weakness.02": {
+      "framework": "character-flaws-restrictions-limitations",
+      "id": "character.weakness.02",
+      "prompt": "Is a limitation ever treated as a flaw the character should simply get over?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.weakness.02"
+    },
+    "character.weakness.03": {
+      "framework": "character-flaws-restrictions-limitations",
+      "id": "character.weakness.03",
+      "prompt": "Does an unaddressed flaw block progress so long that readers lose patience?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-cast"
+      ],
+      "title": "character.weakness.03"
+    },
+    "character.weakness.04": {
+      "framework": "character-flaws-restrictions-limitations",
+      "id": "character.weakness.04",
+      "prompt": "For a very strong character, which restriction or limitation bears on what the plot demands?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-cast"
+      ],
+      "title": "character.weakness.04"
+    },
+    "foundations.chef.01": {
+      "framework": "foundations-chef-not-cook",
+      "id": "foundations.chef.01",
+      "prompt": "What is this rule or technique trying to make happen for the reader?",
+      "stage_tags": [
+        "story-learn"
+      ],
+      "title": "foundations.chef.01"
+    },
+    "foundations.chef.02": {
+      "framework": "foundations-chef-not-cook",
+      "id": "foundations.chef.02",
+      "prompt": "Is that effect something this story needs right now?",
+      "stage_tags": [
+        "story-learn"
+      ],
+      "title": "foundations.chef.02"
+    },
+    "foundations.chef.03": {
+      "framework": "foundations-chef-not-cook",
+      "id": "foundations.chef.03",
+      "prompt": "If the story breaks the rule, what does it do to get the effect another way?",
+      "stage_tags": [
+        "story-learn"
+      ],
+      "title": "foundations.chef.03"
+    },
+    "foundations.feedback.01": {
+      "framework": "foundations-writing-group-rules",
+      "id": "foundations.feedback.01",
+      "prompt": "Is each note descriptive (what the reader felt, and where) instead of prescriptive (how to fix it)?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "foundations.feedback.01"
+    },
+    "foundations.feedback.02": {
+      "framework": "foundations-writing-group-rules",
+      "id": "foundations.feedback.02",
+      "prompt": "Does each note point to a specific place in the text?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "foundations.feedback.02"
+    },
+    "foundations.feedback.03": {
+      "framework": "foundations-writing-group-rules",
+      "id": "foundations.feedback.03",
+      "prompt": "Does any suggestion come from the reviewer's taste instead of the book's own promises?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "foundations.feedback.03"
+    },
+    "foundations.readers.01": {
+      "framework": "foundations-alpha-beta-readers",
+      "id": "foundations.readers.01",
+      "prompt": "Across readers, which reactions form a pattern (several readers stalling or lost in the same place), and which are single data points?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "foundations.readers.01"
+    },
+    "foundations.readers.02": {
+      "framework": "foundations-alpha-beta-readers",
+      "id": "foundations.readers.02",
+      "prompt": "For each pattern, what is the cause in the story, as opposed to the fix a reader suggested?",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "foundations.readers.02"
+    },
+    "foundations.revision.01": {
+      "framework": "foundations-revision-guide",
+      "id": "foundations.revision.01",
+      "prompt": "Are the problems ranked, with core problems (a character that does not work, a broken promise) ahead of line-level ones?",
+      "stage_tags": [
+        "story-revise"
+      ],
+      "title": "foundations.revision.01"
+    },
+    "foundations.revision.02": {
+      "framework": "foundations-revision-guide",
+      "id": "foundations.revision.02",
+      "prompt": "Does the top item have a specific plan: where to plant setup, which scenes to add or cut, which chapters change?",
+      "stage_tags": [
+        "story-revise"
+      ],
+      "title": "foundations.revision.02"
+    },
+    "foundations.revision.03": {
+      "framework": "foundations-revision-guide",
+      "id": "foundations.revision.03",
+      "prompt": "Is this pass limited to one or two goals?",
+      "stage_tags": [
+        "story-revise"
+      ],
+      "title": "foundations.revision.03"
+    },
+    "foundations.revision.04": {
+      "framework": "foundations-revision-guide",
+      "id": "foundations.revision.04",
+      "prompt": "Is any note being applied as a fix without agreement that it points at a real problem?",
+      "stage_tags": [
+        "story-revise"
+      ],
+      "title": "foundations.revision.04"
+    },
+    "magic.first.01": {
+      "framework": "magic-first-law",
+      "id": "magic.first.01",
+      "prompt": "Name the emotion the resolution should give, and ask whether the reader's understanding of the magic can support it.",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "magic.first.01"
+    },
+    "magic.first.02": {
+      "framework": "magic-first-law",
+      "id": "magic.first.02",
+      "prompt": "At the climax, could a reader have predicted the move from what they were shown? If they learn the rule only as it is used, expect a cheat reaction.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "magic.first.02"
+    },
+    "magic.first.03": {
+      "framework": "magic-first-law",
+      "id": "magic.first.03",
+      "prompt": "If the magic is soft, does the resolution rest on what the characters do and want, not on the magic saving the day?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "magic.first.03"
+    },
+    "magic.first.04": {
+      "framework": "magic-first-law",
+      "id": "magic.first.04",
+      "prompt": "If the magic is hard, were its pieces seeded earlier as tools that the characters now combine?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "magic.first.04"
+    },
+    "magic.hardsoft.01": {
+      "framework": "magic-hard-and-soft",
+      "id": "magic.hardsoft.01",
+      "prompt": "For each magical element, could a reader predict what it will do and what it cannot do? Place each element separately.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-worldbuild"
+      ],
+      "title": "magic.hardsoft.01"
+    },
+    "magic.hardsoft.02": {
+      "framework": "magic-hard-and-soft",
+      "id": "magic.hardsoft.02",
+      "prompt": "Does each element's place on the spectrum fit its job: problem-solving and training for hard magic, wonder and lack of control for soft?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-worldbuild"
+      ],
+      "title": "magic.hardsoft.02"
+    },
+    "magic.hardsoft.03": {
+      "framework": "magic-hard-and-soft",
+      "id": "magic.hardsoft.03",
+      "prompt": "Across a series, are earlier inventions' consequences remembered, or is the drift toward softness chosen on purpose?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-worldbuild"
+      ],
+      "title": "magic.hardsoft.03"
+    },
+    "magic.logic.01": {
+      "framework": "magic-internal-and-external-logic",
+      "id": "magic.logic.01",
+      "prompt": "Are the internal rules written in plain story terms a reader could use without any science?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.logic.01"
+    },
+    "magic.logic.02": {
+      "framework": "magic-internal-and-external-logic",
+      "id": "magic.logic.02",
+      "prompt": "Would the story still work if the external explanation vanished? If so, it is flavor, not rules.",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.logic.02"
+    },
+    "magic.logic.03": {
+      "framework": "magic-internal-and-external-logic",
+      "id": "magic.logic.03",
+      "prompt": "Is any system called hard because of its vocabulary, not because of what a reader can predict?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.logic.03"
+    },
+    "magic.logic.04": {
+      "framework": "magic-internal-and-external-logic",
+      "id": "magic.logic.04",
+      "prompt": "Does the reader know something from real-world science that the characters cannot, making them look foolish?",
+      "stage_tags": [
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "magic.logic.04"
+    },
+    "magic.second.01": {
+      "framework": "magic-second-law",
+      "id": "magic.second.01",
+      "prompt": "List what the magic can do, what it costs the user, and what stops it, including who or what is stronger.",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-worldbuild"
+      ],
+      "title": "magic.second.01"
+    },
+    "magic.second.02": {
+      "framework": "magic-second-law",
+      "id": "magic.second.02",
+      "prompt": "If the first list is long and the others short, does the magic solve problems too easily?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "magic.second.02"
+    },
+    "magic.second.03": {
+      "framework": "magic-second-law",
+      "id": "magic.second.03",
+      "prompt": "Do the most interesting scenes come from the costs and the limits?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-worldbuild"
+      ],
+      "title": "magic.second.03"
+    },
+    "magic.second.04": {
+      "framework": "magic-second-law",
+      "id": "magic.second.04",
+      "prompt": "Is each power described with rules specific enough to make a tactical puzzle, not a generic effect?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-worldbuild"
+      ],
+      "title": "magic.second.04"
+    },
+    "magic.third.01": {
+      "framework": "magic-third-law",
+      "id": "magic.third.01",
+      "prompt": "Before adding a new element, could something already in the story do this job: a changed rule, a second use of an existing magic, a branch of an existing group?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.third.01"
+    },
+    "magic.third.02": {
+      "framework": "magic-third-law",
+      "id": "magic.third.02",
+      "prompt": "For each core rule, have its consequences for economy, war, family, religion, or crime been followed?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.third.02"
+    },
+    "magic.third.03": {
+      "framework": "magic-third-law",
+      "id": "magic.third.03",
+      "prompt": "If a new element is added, is it linked to something already on the page?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.third.03"
+    },
+    "magic.zeroth.01": {
+      "framework": "magic-zeroth-law",
+      "id": "magic.zeroth.01",
+      "prompt": "For the elements of the world you are most excited about, what is the one-sentence in-world reason each one exists?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.zeroth.01"
+    },
+    "magic.zeroth.02": {
+      "framework": "magic-zeroth-law",
+      "id": "magic.zeroth.02",
+      "prompt": "For the elements that exist only because they are realistic, would something more striking serve the story as well?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "magic.zeroth.02"
+    },
+    "plot.archetypes.01": {
+      "framework": "plot-archetypes",
+      "id": "plot.archetypes.01",
+      "prompt": "Name the archetypes the story layers, and which one carries the Big P Plot.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec"
+      ],
+      "title": "plot.archetypes.01"
+    },
+    "plot.archetypes.02": {
+      "framework": "plot-archetypes",
+      "id": "plot.archetypes.02",
+      "prompt": "For each arc, has the story decided whether it heads for success or failure, and promised accordingly?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec"
+      ],
+      "title": "plot.archetypes.02"
+    },
+    "plot.archetypes.03": {
+      "framework": "plot-archetypes",
+      "id": "plot.archetypes.03",
+      "prompt": "If the dominant archetype shifts midway, is the shift foreshadowed, and does it reuse the earlier archetype's setup?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.archetypes.03"
+    },
+    "plot.archetypes.04": {
+      "framework": "plot-archetypes",
+      "id": "plot.archetypes.04",
+      "prompt": "For a betrayal, list the three or four moments where the betrayer's goal visibly diverges. Each should read as innocent on a first pass and damning on a second.",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.archetypes.04"
+    },
+    "plot.bigp.01": {
+      "framework": "plot-big-p-little-p",
+      "id": "plot.bigp.01",
+      "prompt": "State the Big P Plot in one or two sentences. If you cannot, the book is not focused yet.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec"
+      ],
+      "title": "plot.bigp.01"
+    },
+    "plot.bigp.02": {
+      "framework": "plot-big-p-little-p",
+      "id": "plot.bigp.02",
+      "prompt": "For each chapter, name its little p plot and whether it advances a Big P promise or makes a promise of its own that the book keeps.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.bigp.02"
+    },
+    "plot.bigp.03": {
+      "framework": "plot-big-p-little-p",
+      "id": "plot.bigp.03",
+      "prompt": "Where does the story's emotional core actually live, in the headline plot or in a little p thread, and do the signposts follow it?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.bigp.03"
+    },
+    "plot.bridges.01": {
+      "framework": "plot-causal-bridges",
+      "id": "plot.bridges.01",
+      "prompt": "For each major turn, can you name the pressure, the actor who interprets it, their goal, and their method?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.bridges.01"
+    },
+    "plot.bridges.02": {
+      "framework": "plot-causal-bridges",
+      "id": "plot.bridges.02",
+      "prompt": "Why this person, why now, and why this method?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.bridges.02"
+    },
+    "plot.bridges.03": {
+      "framework": "plot-causal-bridges",
+      "id": "plot.bridges.03",
+      "prompt": "If this event were removed, would the next decision change? If not, it is off the spine or a bridge is missing.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.bridges.03"
+    },
+    "plot.bridges.04": {
+      "framework": "plot-causal-bridges",
+      "id": "plot.bridges.04",
+      "prompt": "Does any turn rest on a summary jump (A happened, so B) with no one choosing?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.bridges.04"
+    },
+    "plot.bridges.05": {
+      "framework": "plot-causal-bridges",
+      "id": "plot.bridges.05",
+      "prompt": "Is every place, group, or person established before it carries an event?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.bridges.05"
+    },
+    "plot.cheer.01": {
+      "framework": "plot-cheer-moment-sanderlanche",
+      "id": "plot.cheer.01",
+      "prompt": "Name the promise this cheer moment pays off, and where it was made.",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.cheer.01"
+    },
+    "plot.cheer.02": {
+      "framework": "plot-cheer-moment-sanderlanche",
+      "id": "plot.cheer.02",
+      "prompt": "What internal decision comes before the external win? The reverse order is fine when it reads better.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.cheer.02"
+    },
+    "plot.cheer.03": {
+      "framework": "plot-cheer-moment-sanderlanche",
+      "id": "plot.cheer.03",
+      "prompt": "If several plotlines resolve in one scene, does each get its own distinct beat?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.cheer.03"
+    },
+    "plot.cheer.04": {
+      "framework": "plot-cheer-moment-sanderlanche",
+      "id": "plot.cheer.04",
+      "prompt": "Is each payoff in a cascade larger than or different from the last, and not only louder?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.cheer.04"
+    },
+    "plot.circle.01": {
+      "framework": "plot-story-circle",
+      "id": "plot.circle.01",
+      "prompt": "Mark which steps of the circle are present. For each missing step, decide whether it is missing on purpose.",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.circle.01"
+    },
+    "plot.circle.02": {
+      "framework": "plot-story-circle",
+      "id": "plot.circle.02",
+      "prompt": "Name the character's growth circle separately from the external goal, and check that the signposts track the growth.",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.circle.02"
+    },
+    "plot.circle.03": {
+      "framework": "plot-story-circle",
+      "id": "plot.circle.03",
+      "prompt": "If a step stopped fitting the story, was it dropped instead of forced?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.circle.03"
+    },
+    "plot.circle.04": {
+      "framework": "plot-story-circle",
+      "id": "plot.circle.04",
+      "prompt": "If the story ends tragically, which step does the character refuse, and what flaw drives the refusal?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.circle.04"
+    },
+    "plot.climax.01": {
+      "framework": "plot-climax-placement-aftermath",
+      "id": "plot.climax.01",
+      "prompt": "Name each climax and what it pays off. Is an early one a plot payoff and the late one an emotional payoff?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.climax.01"
+    },
+    "plot.climax.02": {
+      "framework": "plot-climax-placement-aftermath",
+      "id": "plot.climax.02",
+      "prompt": "If one viewpoint or plotline is far stronger than another, is strengthening the weaker one the fix?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.climax.02"
+    },
+    "plot.climax.03": {
+      "framework": "plot-climax-placement-aftermath",
+      "id": "plot.climax.03",
+      "prompt": "Did early readers feel the real ending where you intended it?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.climax.03"
+    },
+    "plot.climax.04": {
+      "framework": "plot-climax-placement-aftermath",
+      "id": "plot.climax.04",
+      "prompt": "Does the aftermath fit the format and deliver the last small promises?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.climax.04"
+    },
+    "plot.coldopen.01": {
+      "framework": "plot-cold-open-microcosm",
+      "id": "plot.coldopen.01",
+      "prompt": "Can the opening be described as a small version of the book's central conflict? If not, are a tone promise and a likable character with a hard problem doing that work instead?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.coldopen.01"
+    },
+    "plot.coldopen.02": {
+      "framework": "plot-cold-open-microcosm",
+      "id": "plot.coldopen.02",
+      "prompt": "Does the full book echo the opening's shape, or deliberately break it?",
+      "stage_tags": [
+        "story-plan/beats"
+      ],
+      "title": "plot.coldopen.02"
+    },
+    "plot.coldopen.03": {
+      "framework": "plot-cold-open-microcosm",
+      "id": "plot.coldopen.03",
+      "prompt": "Does the opening make a promise the book keeps?",
+      "stage_tags": [
+        "story-plan/beats"
+      ],
+      "title": "plot.coldopen.03"
+    },
+    "plot.cycles.01": {
+      "framework": "plot-outline-interwoven-cycles",
+      "id": "plot.cycles.01",
+      "prompt": "Does every cycle have a payoff, with visible progress between its promise and its payoff?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.cycles.01"
+    },
+    "plot.cycles.02": {
+      "framework": "plot-outline-interwoven-cycles",
+      "id": "plot.cycles.02",
+      "prompt": "Do the big payoffs land one after another, not all at once?",
+      "stage_tags": [
+        "story-plan/beats"
+      ],
+      "title": "plot.cycles.02"
+    },
+    "plot.cycles.03": {
+      "framework": "plot-outline-interwoven-cycles",
+      "id": "plot.cycles.03",
+      "prompt": "Is any minor character's cycle better resolved earlier, so it does not compete with the lead at the climax?",
+      "stage_tags": [
+        "story-plan/beats"
+      ],
+      "title": "plot.cycles.03"
+    },
+    "plot.cycles.04": {
+      "framework": "plot-outline-interwoven-cycles",
+      "id": "plot.cycles.04",
+      "prompt": "Is every promised thread present in the merged outline?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.cycles.04"
+    },
+    "plot.foreshadow.01": {
+      "framework": "plot-foreshadowing-twists",
+      "id": "plot.foreshadow.01",
+      "prompt": "For each reveal that must feel earned, where does the reader get the first clue, and how many clues are there?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.foreshadow.01"
+    },
+    "plot.foreshadow.02": {
+      "framework": "plot-foreshadowing-twists",
+      "id": "plot.foreshadow.02",
+      "prompt": "Is the likely guess point a page or a paragraph before the reveal, and not \"never\" or \"the first act\"?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.foreshadow.02"
+    },
+    "plot.foreshadow.03": {
+      "framework": "plot-foreshadowing-twists",
+      "id": "plot.foreshadow.03",
+      "prompt": "If readers guess too early, would turning the twist into suspense serve better than hiding it harder?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.foreshadow.03"
+    },
+    "plot.foreshadow.04": {
+      "framework": "plot-foreshadowing-twists",
+      "id": "plot.foreshadow.04",
+      "prompt": "Does a shocking event serve theme, character, and plot, or only shock?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.foreshadow.04"
+    },
+    "plot.layering.01": {
+      "framework": "plot-layering-conflict",
+      "id": "plot.layering.01",
+      "prompt": "For each important scene, name the outer goal and the inner struggle. Does the outer obstacle press on the inner flaw?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-draft",
+        "story-check"
+      ],
+      "title": "plot.layering.01"
+    },
+    "plot.layering.02": {
+      "framework": "plot-layering-conflict",
+      "id": "plot.layering.02",
+      "prompt": "Where was the change promised, and where is the first serious failure caused by the flaw?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.layering.02"
+    },
+    "plot.layering.03": {
+      "framework": "plot-layering-conflict",
+      "id": "plot.layering.03",
+      "prompt": "How many chapters pass between inner-conflict beats? Look for long gaps.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.layering.03"
+    },
+    "plot.layering.04": {
+      "framework": "plot-layering-conflict",
+      "id": "plot.layering.04",
+      "prompt": "Does the climax return to the early problem in a larger form?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.layering.04"
+    },
+    "plot.layering.05": {
+      "framework": "plot-layering-conflict",
+      "id": "plot.layering.05",
+      "prompt": "Would a reader understand why the character behaves this way, in terms they recognize from real people?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.layering.05"
+    },
+    "plot.payoff.01": {
+      "framework": "plot-payoff-deniability-forgotten-promise",
+      "id": "plot.payoff.01",
+      "prompt": "Which promise is being paid off, and where was it planted?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.payoff.01"
+    },
+    "plot.payoff.02": {
+      "framework": "plot-payoff-deniability-forgotten-promise",
+      "id": "plot.payoff.02",
+      "prompt": "At the moment of payoff, what does the reader currently believe will happen? If the answer is \"exactly this\", add deniability or let the promise fade first.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.payoff.02"
+    },
+    "plot.payoff.03": {
+      "framework": "plot-payoff-deniability-forgotten-promise",
+      "id": "plot.payoff.03",
+      "prompt": "If the promise is meant to be forgotten, is it planted clearly enough that it still reads as inevitable?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.payoff.03"
+    },
+    "plot.payoff.04": {
+      "framework": "plot-payoff-deniability-forgotten-promise",
+      "id": "plot.payoff.04",
+      "prompt": "Are the obstacles that create doubt honest, and not tricks that make the outcome impossible or the hero foolish?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.payoff.04"
+    },
+    "plot.ppp.01": {
+      "framework": "plot-promise-progress-payoff",
+      "id": "plot.ppp.01",
+      "prompt": "Name what the story has promised by this point: its tone, its central conflict, and what the main character wants.",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.ppp.01"
+    },
+    "plot.ppp.02": {
+      "framework": "plot-promise-progress-payoff",
+      "id": "plot.ppp.02",
+      "prompt": "For this stretch, name what tells the reader the story is moving toward one of those promises. A stretch with no signpost reads as a stall.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-draft",
+        "story-check",
+        "story-continue"
+      ],
+      "title": "plot.ppp.02"
+    },
+    "plot.ppp.03": {
+      "framework": "plot-promise-progress-payoff",
+      "id": "plot.ppp.03",
+      "prompt": "Does the payoff deliver what was promised, in a way that feels surprising yet inevitable, or something the reader was never led to want?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.ppp.03"
+    },
+    "plot.ppp.04": {
+      "framework": "plot-promise-progress-payoff",
+      "id": "plot.ppp.04",
+      "prompt": "Has a promised thread been dropped for a more interesting subplot? If the progress is what you want to tell, revise the promise, not the middle.",
+      "stage_tags": [
+        "story-check",
+        "story-steer"
+      ],
+      "title": "plot.ppp.04"
+    },
+    "plot.progress.01": {
+      "framework": "plot-types-of-progress",
+      "id": "plot.progress.01",
+      "prompt": "Name the kind of progress the story measures (information, relationship, skill, distance, or another) and check that the climax resolves that kind.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-steer"
+      ],
+      "title": "plot.progress.01"
+    },
+    "plot.progress.02": {
+      "framework": "plot-types-of-progress",
+      "id": "plot.progress.02",
+      "prompt": "With several threads, name the soul of the story, the thread that drives the ending, and check that the climax turns on it and not on the trappings.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec"
+      ],
+      "title": "plot.progress.02"
+    },
+    "plot.progress.03": {
+      "framework": "plot-types-of-progress",
+      "id": "plot.progress.03",
+      "prompt": "For this sequence, what does the reader think it is moving toward, and what signals tell them so?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check",
+        "story-continue"
+      ],
+      "title": "plot.progress.03"
+    },
+    "plot.progress.04": {
+      "framework": "plot-types-of-progress",
+      "id": "plot.progress.04",
+      "prompt": "Does the pace vary, with breathers between pushes, and are time skips set up at a structural break?",
+      "stage_tags": [
+        "story-plan/beats"
+      ],
+      "title": "plot.progress.04"
+    },
+    "plot.promises.01": {
+      "framework": "plot-kinds-of-promises",
+      "id": "plot.promises.01",
+      "prompt": "Which kinds of promise does the opening make (tone, plot, character, series), and which does it skip? Not every kind is required; mark each skip as deliberate or accidental.",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.promises.01"
+    },
+    "plot.promises.02": {
+      "framework": "plot-kinds-of-promises",
+      "id": "plot.promises.02",
+      "prompt": "From the first pages, could a reader say what feel to expect and what the main character wants?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.promises.02"
+    },
+    "plot.promises.03": {
+      "framework": "plot-kinds-of-promises",
+      "id": "plot.promises.03",
+      "prompt": "Does the character promise show what the character wants, what they need, and why they cannot have it yet?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.promises.03"
+    },
+    "plot.promises.04": {
+      "framework": "plot-kinds-of-promises",
+      "id": "plot.promises.04",
+      "prompt": "If the tone will switch (for example from thriller to travelogue), is the second tone promised at the start?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.promises.04"
+    },
+    "plot.promises.05": {
+      "framework": "plot-kinds-of-promises",
+      "id": "plot.promises.05",
+      "prompt": "Does each new character, sequence, or chapter make its own small promise, and does the chapter signal it was delivered?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-draft",
+        "story-check",
+        "story-continue"
+      ],
+      "title": "plot.promises.05"
+    },
+    "plot.reveals.01": {
+      "framework": "plot-reveal-boundaries",
+      "id": "plot.reveals.01",
+      "prompt": "For each secret, is the true fact written down apart from what the reader is told?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.reveals.01"
+    },
+    "plot.reveals.02": {
+      "framework": "plot-reveal-boundaries",
+      "id": "plot.reveals.02",
+      "prompt": "For each secret, can you name who knows it, who is wrong about it, where the reader gets the first clue, and where they learn it?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.reveals.02"
+    },
+    "plot.reveals.03": {
+      "framework": "plot-reveal-boundaries",
+      "id": "plot.reveals.03",
+      "prompt": "Does any reveal come before its setup, or any setup go unrewarded?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.reveals.03"
+    },
+    "plot.reveals.04": {
+      "framework": "plot-reveal-boundaries",
+      "id": "plot.reveals.04",
+      "prompt": "Does narration leak author truth the viewpoint character could not know?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.reveals.04"
+    },
+    "plot.reveals.05": {
+      "framework": "plot-reveal-boundaries",
+      "id": "plot.reveals.05",
+      "prompt": "Does the outline tell the causal story before explaining the hidden system?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "plot.reveals.05"
+    },
+    "plot.scale.01": {
+      "framework": "plot-scale-of-plot",
+      "id": "plot.scale.01",
+      "prompt": "Does the central conflict fit the word count for the format and genre?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.scale.01"
+    },
+    "plot.scale.02": {
+      "framework": "plot-scale-of-plot",
+      "id": "plot.scale.02",
+      "prompt": "If the book is long, where does the scope widen, and is the widening signposted?",
+      "stage_tags": [
+        "story-plan/spec"
+      ],
+      "title": "plot.scale.02"
+    },
+    "plot.scale.03": {
+      "framework": "plot-scale-of-plot",
+      "id": "plot.scale.03",
+      "prompt": "Where can a reader put the book down, and what pulls them back?",
+      "stage_tags": [
+        "story-plan/beats"
+      ],
+      "title": "plot.scale.03"
+    },
+    "plot.threeact.01": {
+      "framework": "plot-three-act-structure",
+      "id": "plot.threeact.01",
+      "prompt": "Write the major dramatic question in one sentence. Is it posed by the end of Act I, and does the climax answer it?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.threeact.01"
+    },
+    "plot.threeact.02": {
+      "framework": "plot-three-act-structure",
+      "id": "plot.threeact.02",
+      "prompt": "Name the point after which the character cannot go back.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.threeact.02"
+    },
+    "plot.threeact.03": {
+      "framework": "plot-three-act-structure",
+      "id": "plot.threeact.03",
+      "prompt": "Does the midpoint change what the reader believes the story is about, escalate it, or make it personal?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.threeact.03"
+    },
+    "plot.threeact.04": {
+      "framework": "plot-three-act-structure",
+      "id": "plot.threeact.04",
+      "prompt": "Does each attempt in the second act make things worse, or do the attempts merely repeat?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.threeact.04"
+    },
+    "plot.threeact.05": {
+      "framework": "plot-three-act-structure",
+      "id": "plot.threeact.05",
+      "prompt": "Is there a low point that the last realization climbs out of?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.threeact.05"
+    },
+    "plot.tryfail.01": {
+      "framework": "plot-try-fail-cycle",
+      "id": "plot.tryfail.01",
+      "prompt": "For each major success, what failed before it, and did the failure cost something or teach something?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.tryfail.01"
+    },
+    "plot.tryfail.02": {
+      "framework": "plot-try-fail-cycle",
+      "id": "plot.tryfail.02",
+      "prompt": "Is any big problem solved on the first clever attempt?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.tryfail.02"
+    },
+    "plot.tryfail.03": {
+      "framework": "plot-try-fail-cycle",
+      "id": "plot.tryfail.03",
+      "prompt": "Is it visible whether each failure comes from the character, the opposition, or both?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.tryfail.03"
+    },
+    "plot.tryfail.04": {
+      "framework": "plot-try-fail-cycle",
+      "id": "plot.tryfail.04",
+      "prompt": "Do the failures differ in kind, not only in number?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.tryfail.04"
+    },
+    "plot.tryfail.05": {
+      "framework": "plot-try-fail-cycle",
+      "id": "plot.tryfail.05",
+      "prompt": "If successes run in a long streak, are the stakes, the danger, and the competence strong enough to carry it?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.tryfail.05"
+    },
+    "plot.twist.01": {
+      "framework": "plot-twists-promise-and-wish",
+      "id": "plot.twist.01",
+      "prompt": "What exactly did the story promise, and in which scene?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.twist.01"
+    },
+    "plot.twist.02": {
+      "framework": "plot-twists-promise-and-wish",
+      "id": "plot.twist.02",
+      "prompt": "Where does the reader start to prefer the alternative? If nowhere, the twist is a surprise and not a swap.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.twist.02"
+    },
+    "plot.twist.03": {
+      "framework": "plot-twists-promise-and-wish",
+      "id": "plot.twist.03",
+      "prompt": "Can you name two earlier moments that point to the real outcome?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.twist.03"
+    },
+    "plot.twist.04": {
+      "framework": "plot-twists-promise-and-wish",
+      "id": "plot.twist.04",
+      "prompt": "Does the new outcome serve the theme and the character, or only startle?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.twist.04"
+    },
+    "plot.yesbut.01": {
+      "framework": "plot-yes-but-no-and",
+      "id": "plot.yesbut.01",
+      "prompt": "Does each \"but\" or \"and\" grow out of the specific event before it?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.yesbut.01"
+    },
+    "plot.yesbut.02": {
+      "framework": "plot-yes-but-no-and",
+      "id": "plot.yesbut.02",
+      "prompt": "Do the complications escalate in cost, or only change in kind?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "plot.yesbut.02"
+    },
+    "plot.yesbut.03": {
+      "framework": "plot-yes-but-no-and",
+      "id": "plot.yesbut.03",
+      "prompt": "Does each answer tell the reader something new about the character?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.yesbut.03"
+    },
+    "plot.yesbut.04": {
+      "framework": "plot-yes-but-no-and",
+      "id": "plot.yesbut.04",
+      "prompt": "Are several plain wins in a row creating a lull?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "plot.yesbut.04"
+    },
+    "prose.craft.01": {
+      "framework": "prose-craft",
+      "id": "prose.craft.01",
+      "prompt": "For each scene, where on the page does the viewpoint character want, judge, or think something through? A scene of only actions, objects, and speech reads as filmed.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.craft.01"
+    },
+    "prose.craft.02": {
+      "framework": "prose-craft",
+      "id": "prose.craft.02",
+      "prompt": "For each reflection, is it the character's (partial, possibly wrong, leading to what they do next), or the author's caption on the scene?",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.craft.02"
+    },
+    "prose.craft.03": {
+      "framework": "prose-craft",
+      "id": "prose.craft.03",
+      "prompt": "How is each strong feeling carried? If mostly by labels or body reports (chest, breath, pulse, stomach), find what the feeling makes this character notice, avoid, or do.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.craft.03"
+    },
+    "prose.craft.04": {
+      "framework": "prose-craft",
+      "id": "prose.craft.04",
+      "prompt": "Take the most prominent details. Could each sit unchanged in another story, and does each do a job (show who is looking, change an action, carry history, set something up)?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "prose.craft.04"
+    },
+    "prose.craft.05": {
+      "framework": "prose-craft",
+      "id": "prose.craft.05",
+      "prompt": "Does any sentence or image sound meaningful without stating anything exact? Say what it literally claims or what a reader would picture.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.craft.05"
+    },
+    "prose.craft.06": {
+      "framework": "prose-craft",
+      "id": "prose.craft.06",
+      "prompt": "Where does the chapter spend its words? Does the moment that turns each scene get the most room, with routine summarized or skipped?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "prose.craft.06"
+    },
+    "prose.craft.07": {
+      "framework": "prose-craft",
+      "id": "prose.craft.07",
+      "prompt": "Is description built from what is present and what happens, or from denials and reflex comparisons?",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.craft.07"
+    },
+    "prose.craft.08": {
+      "framework": "prose-craft",
+      "id": "prose.craft.08",
+      "prompt": "Do the scenes differ in temperature, and does anyone say or do something blunt, funny, ugly, or unplanned?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "prose.craft.08"
+    },
+    "prose.craft.09": {
+      "framework": "prose-craft",
+      "id": "prose.craft.09",
+      "prompt": "Against the earlier chapters, does this one open and close in a different way, and avoid leaning on the same devices?",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-continue"
+      ],
+      "title": "prose.craft.09"
+    },
+    "prose.craft.10": {
+      "framework": "prose-craft",
+      "id": "prose.craft.10",
+      "prompt": "Which passage would a reader skim, and which is most alive? Quote both. Is the chapter's key moment the alive one?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "prose.craft.10"
+    },
+    "prose.craft.11": {
+      "framework": "prose-craft",
+      "id": "prose.craft.11",
+      "prompt": "What would a reader repeat to someone (a joke, an edged line, an exact odd detail)? Quote them. Against an earlier version, is anything of that kind gone with nothing as alive in its place?",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.craft.11"
+    },
+    "prose.tells.01": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.01",
+      "prompt": "Not X but Y: a contrast that denies something nobody claimed.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.01"
+    },
+    "prose.tells.02": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.02",
+      "prompt": "A closer that explains the beat the scene already showed.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.02"
+    },
+    "prose.tells.03": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.03",
+      "prompt": "An aphorism in the narration in place of the character's actual state.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.03"
+    },
+    "prose.tells.04": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.04",
+      "prompt": "Arguing with no one: the narration rejects a reading nobody offered.",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.04"
+    },
+    "prose.tells.05": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.05",
+      "prompt": "Forced triads: lists of three by reflex.",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.05"
+    },
+    "prose.tells.06": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.06",
+      "prompt": "Repeated sentence openings in a run.",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.06"
+    },
+    "prose.tells.07": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.07",
+      "prompt": "Dashes as the universal connector (weak alone).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.07"
+    },
+    "prose.tells.08": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.08",
+      "prompt": "Stacked hedges on one perception (weak alone).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.08"
+    },
+    "prose.tells.09": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.09",
+      "prompt": "Narrated significance: the narration announces that a moment matters instead of showing its consequence.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.09"
+    },
+    "prose.tells.10": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.10",
+      "prompt": "Reaction riders: an appended clause that tells the reader what to feel about a simple action.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.10"
+    },
+    "prose.tells.11": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.11",
+      "prompt": "Stock AI words (weak alone, strong in groups).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.11"
+    },
+    "prose.tells.12": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.12",
+      "prompt": "Chatbot wrapper text around the prose.",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.12"
+    },
+    "prose.tells.13": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.13",
+      "prompt": "An emotion named right after it is shown.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise",
+        "story-continue"
+      ],
+      "title": "prose.tells.13"
+    },
+    "prose.tells.14": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.14",
+      "prompt": "\"A flicker of\" and \"a mix of\" emotions.",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.14"
+    },
+    "prose.tells.15": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.15",
+      "prompt": "Dialogue that states its own subtext.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise",
+        "story-continue"
+      ],
+      "title": "prose.tells.15"
+    },
+    "prose.tells.16": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.16",
+      "prompt": "Stock body reactions, and feeling always reported from the body (weak alone).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.16"
+    },
+    "prose.tells.17": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.17",
+      "prompt": "Stock atmosphere lines, and an offstage sound dropped into a pause (weak alone).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.17"
+    },
+    "prose.tells.18": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.18",
+      "prompt": "Tag and gesture filler between lines of dialogue (weak alone).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.18"
+    },
+    "prose.tells.19": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.19",
+      "prompt": "Reflex comparisons: stacked similes, or one in most paragraphs (weak alone).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.19"
+    },
+    "prose.tells.20": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.20",
+      "prompt": "One register for every speaker (weak alone; whole-chapter pass only).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.20"
+    },
+    "prose.tells.21": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.21",
+      "prompt": "Lines that answer each other in tidy pairs, often echoing the last line's wording.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.21"
+    },
+    "prose.tells.22": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.22",
+      "prompt": "A cornered character explains their position in a tidy speech that briefs the reader.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.22"
+    },
+    "prose.tells.23": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.23",
+      "prompt": "Description by denial: narration that says what did not happen or what a thing was not (weak alone).",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.23"
+    },
+    "prose.tells.24": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.24",
+      "prompt": "Hollow depth: a line or image that sounds meaningful and states nothing exact.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.24"
+    },
+    "prose.tells.25": {
+      "framework": "prose-ai-tells",
+      "id": "prose.tells.25",
+      "prompt": "One temperature: every scene quiet, every speaker oblique, every ending a held image (whole-chapter pass only).",
+      "stage_tags": [
+        "story-check",
+        "story-revise"
+      ],
+      "title": "prose.tells.25"
+    },
+    "scene.access.01": {
+      "framework": "scene-access-limits",
+      "id": "scene.access.01",
+      "prompt": "For each thing a character acts on, which of seeing, hearing, reaching, or inferring gave it to them in this scene?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.access.01"
+    },
+    "scene.access.02": {
+      "framework": "scene-access-limits",
+      "id": "scene.access.02",
+      "prompt": "Does any character understand something they only saw, or inspect something they only passed once?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.access.02"
+    },
+    "scene.access.03": {
+      "framework": "scene-access-limits",
+      "id": "scene.access.03",
+      "prompt": "Are shared, specialized, and private knowledge kept apart (an expert's judgment does not leak to a layperson, and a private motive is not known to others)?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.access.03"
+    },
+    "scene.access.04": {
+      "framework": "scene-access-limits",
+      "id": "scene.access.04",
+      "prompt": "Is each consequential choice made by the character who owns that decision, and does it follow from what they perceived or misread?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "scene.access.04"
+    },
+    "scene.access.05": {
+      "framework": "scene-access-limits",
+      "id": "scene.access.05",
+      "prompt": "When a character states a fact, is it clear whether it is an observation, a report, a judgment, an intention, or a mistake?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.access.05"
+    },
+    "scene.dialogue.01": {
+      "framework": "scene-dialogue-behavior",
+      "id": "scene.dialogue.01",
+      "prompt": "For each action beat in a sustained exchange, does the reaction change the next line, tactic, or situation? If not, it is decorative or procedural.",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.dialogue.01"
+    },
+    "scene.dialogue.02": {
+      "framework": "scene-dialogue-behavior",
+      "id": "scene.dialogue.02",
+      "prompt": "Are beats placed where something changes (information lands, a lie, a shift in power, a decision) and not spread evenly or attached to every line?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.dialogue.02"
+    },
+    "scene.dialogue.03": {
+      "framework": "scene-dialogue-behavior",
+      "id": "scene.dialogue.03",
+      "prompt": "Is any procedural action (opening, reading, moving things) connected to human pressure, or is the scene static with props?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "scene.dialogue.03"
+    },
+    "scene.dialogue.04": {
+      "framework": "scene-dialogue-behavior",
+      "id": "scene.dialogue.04",
+      "prompt": "Was a flat exchange \"fixed\" by adding emotion labels or a gesture to every line? Untagged rapid dialogue and plain stated silence are fine when voices and pressure are clear.",
+      "stage_tags": [
+        "story-draft",
+        "story-check",
+        "story-revise"
+      ],
+      "title": "scene.dialogue.04"
+    },
+    "scene.dialogue.05": {
+      "framework": "scene-dialogue-behavior",
+      "id": "scene.dialogue.05",
+      "prompt": "Does the viewpoint character notice only what they would under this pressure, instead of the scene cutting to every participant's reaction?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.dialogue.05"
+    },
+    "scene.pov.01": {
+      "framework": "viewpoint-and-tense",
+      "id": "scene.pov.01",
+      "prompt": "Does the viewpoint mode fit the cast size and the information the story needs to withhold?",
+      "stage_tags": [
+        "story-develop",
+        "story-plan/spec",
+        "story-check",
+        "story-voice"
+      ],
+      "title": "scene.pov.01"
+    },
+    "scene.pov.02": {
+      "framework": "viewpoint-and-tense",
+      "id": "scene.pov.02",
+      "prompt": "Within a scene, does the narration stay in one head, and is any switch deliberate and clear to the reader?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.pov.02"
+    },
+    "scene.pov.03": {
+      "framework": "viewpoint-and-tense",
+      "id": "scene.pov.03",
+      "prompt": "In true omniscient, is information withheld in a way that will feel like a cheat? Lean on suspense instead.",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "scene.pov.03"
+    },
+    "scene.pov.04": {
+      "framework": "viewpoint-and-tense",
+      "id": "scene.pov.04",
+      "prompt": "Does any change of tense or mode mid-book have a reason the reader can see?",
+      "stage_tags": [
+        "story-check",
+        "story-voice"
+      ],
+      "title": "scene.pov.04"
+    },
+    "scene.sequel.01": {
+      "framework": "scene-and-sequel",
+      "id": "scene.sequel.01",
+      "prompt": "After each scene that ends with a change, is there a sequel where the characters take in the result, sized to the pace you want?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "scene.sequel.01"
+    },
+    "scene.sequel.02": {
+      "framework": "scene-and-sequel",
+      "id": "scene.sequel.02",
+      "prompt": "Is a dragging stretch a run of sequels with no scene between them?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "scene.sequel.02"
+    },
+    "scene.sequel.03": {
+      "framework": "scene-and-sequel",
+      "id": "scene.sequel.03",
+      "prompt": "Is a numbing stretch a run of scenes with no sequel to feel the consequences?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "scene.sequel.03"
+    },
+    "scene.sequel.04": {
+      "framework": "scene-and-sequel",
+      "id": "scene.sequel.04",
+      "prompt": "Does each sequel carry something (a revelation, a joke, a relationship beat), and does its decision launch the next scene?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check",
+        "story-continue"
+      ],
+      "title": "scene.sequel.04"
+    },
+    "scene.show.01": {
+      "framework": "show-dont-tell",
+      "id": "scene.show.01",
+      "prompt": "For each stated trait or emotion, does it matter enough to the story to be shown? If yes, find one specific action or detail; if no, leave the plain statement.",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "scene.show.01"
+    },
+    "scene.show.02": {
+      "framework": "show-dont-tell",
+      "id": "scene.show.02",
+      "prompt": "Is a minor point being proved at length, such as a passing trait or a one-time character given a dramatized scene?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "scene.show.02"
+    },
+    "scene.show.03": {
+      "framework": "show-dont-tell",
+      "id": "scene.show.03",
+      "prompt": "Is the first appearance of anything the reader must remember shown, not only stated?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "scene.show.03"
+    },
+    "worldbuilding.curve.01": {
+      "framework": "worldbuilding-learning-curve-and-exposition",
+      "id": "worldbuilding.curve.01",
+      "prompt": "Count the new proper names and terms in the first chapter. Which could wait?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "worldbuilding.curve.01"
+    },
+    "worldbuilding.curve.02": {
+      "framework": "worldbuilding-learning-curve-and-exposition",
+      "id": "worldbuilding.curve.02",
+      "prompt": "For each paragraph of explanation, who is thinking it, and why now?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "worldbuilding.curve.02"
+    },
+    "worldbuilding.curve.03": {
+      "framework": "worldbuilding-learning-curve-and-exposition",
+      "id": "worldbuilding.curve.03",
+      "prompt": "Is the learning curve steep on purpose, and does the opening promise that?",
+      "stage_tags": [
+        "story-plan/spec",
+        "story-check"
+      ],
+      "title": "worldbuilding.curve.03"
+    },
+    "worldbuilding.disease.01": {
+      "framework": "worldbuilding-worldbuilders-disease",
+      "id": "worldbuilding.disease.01",
+      "prompt": "How many months since you began building, and what have you written in the story itself?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.disease.01"
+    },
+    "worldbuilding.disease.02": {
+      "framework": "worldbuilding-worldbuilders-disease",
+      "id": "worldbuilding.disease.02",
+      "prompt": "For the last five things you built, can you name a scene or decision they affect?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.disease.02"
+    },
+    "worldbuilding.disease.03": {
+      "framework": "worldbuilding-worldbuilders-disease",
+      "id": "worldbuilding.disease.03",
+      "prompt": "Is the next worldbuilding task something the draft needs, or something you enjoy more than drafting?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.disease.03"
+    },
+    "worldbuilding.filtered.01": {
+      "framework": "worldbuilding-viewpoint-filtered-description",
+      "id": "worldbuilding.filtered.01",
+      "prompt": "Cover the name tags. Can you tell from the description who is looking and how they feel?",
+      "stage_tags": [
+        "story-check",
+        "story-voice"
+      ],
+      "title": "worldbuilding.filtered.01"
+    },
+    "worldbuilding.filtered.02": {
+      "framework": "worldbuilding-viewpoint-filtered-description",
+      "id": "worldbuilding.filtered.02",
+      "prompt": "Is each description a catalog of what exists, or a record of what this person notices?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "worldbuilding.filtered.02"
+    },
+    "worldbuilding.filtered.03": {
+      "framework": "worldbuilding-viewpoint-filtered-description",
+      "id": "worldbuilding.filtered.03",
+      "prompt": "Across chapters in one location, does each opening notice something new?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "worldbuilding.filtered.03"
+    },
+    "worldbuilding.filtered.04": {
+      "framework": "worldbuilding-viewpoint-filtered-description",
+      "id": "worldbuilding.filtered.04",
+      "prompt": "Do recurring features get a full description each time, where a line would do?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "worldbuilding.filtered.04"
+    },
+    "worldbuilding.gorilla.01": {
+      "framework": "worldbuilding-gorilla-in-the-phone-booth",
+      "id": "worldbuilding.gorilla.01",
+      "prompt": "List the most exciting elements in the book (a creature, a magic, a faction). Where does each first appear?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check",
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.gorilla.01"
+    },
+    "worldbuilding.gorilla.02": {
+      "framework": "worldbuilding-gorilla-in-the-phone-booth",
+      "id": "worldbuilding.gorilla.02",
+      "prompt": "At that point, what thread is the reader following, and is the new element stronger than that thread? If so, raise the main thread, move the element, or cut it.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "worldbuilding.gorilla.02"
+    },
+    "worldbuilding.gorilla.03": {
+      "framework": "worldbuilding-gorilla-in-the-phone-booth",
+      "id": "worldbuilding.gorilla.03",
+      "prompt": "Does the new element serve the promise the reader is already holding, or create a rival one?",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "worldbuilding.gorilla.03"
+    },
+    "worldbuilding.gorilla.04": {
+      "framework": "worldbuilding-gorilla-in-the-phone-booth",
+      "id": "worldbuilding.gorilla.04",
+      "prompt": "In the last quarter, does anything arrive that nobody has mentioned? A long-foreshadowed threat is fine; an unforeshadowed new problem is not.",
+      "stage_tags": [
+        "story-plan/beats",
+        "story-check"
+      ],
+      "title": "worldbuilding.gorilla.04"
+    },
+    "worldbuilding.iceberg.01": {
+      "framework": "worldbuilding-hollow-iceberg",
+      "id": "worldbuilding.iceberg.01",
+      "prompt": "Is worldbuilding keeping you from drafting, measured against your own deadline?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.iceberg.01"
+    },
+    "worldbuilding.iceberg.02": {
+      "framework": "worldbuilding-hollow-iceberg",
+      "id": "worldbuilding.iceberg.02",
+      "prompt": "Is each piece of world detail on the page there because it supports stakes, character, or plot, or because you invested time in it?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.iceberg.02"
+    },
+    "worldbuilding.iceberg.03": {
+      "framework": "worldbuilding-hollow-iceberg",
+      "id": "worldbuilding.iceberg.03",
+      "prompt": "Is the world built deeply only where it shapes choices and plot, with a passing hook for everything else?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.iceberg.03"
+    },
+    "worldbuilding.ideas.01": {
+      "framework": "worldbuilding-idea-intersection",
+      "id": "worldbuilding.ideas.01",
+      "prompt": "Can you name at least two ideas in each column that you are excited about?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.ideas.01"
+    },
+    "worldbuilding.ideas.02": {
+      "framework": "worldbuilding-idea-intersection",
+      "id": "worldbuilding.ideas.02",
+      "prompt": "For each setting idea, is there a character or plot idea that presses on it?",
+      "stage_tags": [
+        "story-develop",
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.ideas.02"
+    },
+    "worldbuilding.ideas.03": {
+      "framework": "worldbuilding-idea-intersection",
+      "id": "worldbuilding.ideas.03",
+      "prompt": "Is any idea just sitting there, affecting nothing else? Either connect it or save it for another book.",
+      "stage_tags": [
+        "story-develop",
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.ideas.03"
+    },
+    "worldbuilding.ideas.04": {
+      "framework": "worldbuilding-idea-intersection",
+      "id": "worldbuilding.ideas.04",
+      "prompt": "Do your own fascinations and expertise show up somewhere?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.ideas.04"
+    },
+    "worldbuilding.naming.01": {
+      "framework": "worldbuilding-naming",
+      "id": "worldbuilding.naming.01",
+      "prompt": "Search the name. Does it accidentally make a real word, in the source language or another one?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.naming.01"
+    },
+    "worldbuilding.naming.02": {
+      "framework": "worldbuilding-naming",
+      "id": "worldbuilding.naming.02",
+      "prompt": "Is it, or does it contain, a slur or swear word in a language your readers are likely to know?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.naming.02"
+    },
+    "worldbuilding.naming.03": {
+      "framework": "worldbuilding-naming",
+      "id": "worldbuilding.naming.03",
+      "prompt": "Has someone who knows the source region or language looked at it?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.naming.03"
+    },
+    "worldbuilding.naming.04": {
+      "framework": "worldbuilding-naming",
+      "id": "worldbuilding.naming.04",
+      "prompt": "Does it trigger a different mythology or brand than you meant, for people who have not seen the project?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.naming.04"
+    },
+    "worldbuilding.naming.05": {
+      "framework": "worldbuilding-naming",
+      "id": "worldbuilding.naming.05",
+      "prompt": "Does it collide with a huge, famous work? A small overlap with an obscure one rarely matters.",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.naming.05"
+    },
+    "worldbuilding.pyramid.01": {
+      "framework": "worldbuilding-pyramid-of-abstraction",
+      "id": "worldbuilding.pyramid.01",
+      "prompt": "Find the most abstract paragraph (an explanation, a reflection, a cosmology). What concrete detail sits in the paragraphs just before and after it?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "worldbuilding.pyramid.01"
+    },
+    "worldbuilding.pyramid.02": {
+      "framework": "worldbuilding-pyramid-of-abstraction",
+      "id": "worldbuilding.pyramid.02",
+      "prompt": "Does the scene use only sight? Add one or two other senses.",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "worldbuilding.pyramid.02"
+    },
+    "worldbuilding.pyramid.03": {
+      "framework": "worldbuilding-pyramid-of-abstraction",
+      "id": "worldbuilding.pyramid.03",
+      "prompt": "Is any concrete detail doing no work? When the image is irrelevant, a plain noun is enough.",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "worldbuilding.pyramid.03"
+    },
+    "worldbuilding.pyramid.04": {
+      "framework": "worldbuilding-pyramid-of-abstraction",
+      "id": "worldbuilding.pyramid.04",
+      "prompt": "Is a figure of speech colliding with the world, such as \"he flew across the room\" where people really fly?",
+      "stage_tags": [
+        "story-draft",
+        "story-check"
+      ],
+      "title": "worldbuilding.pyramid.04"
+    },
+    "worldbuilding.pyramid.05": {
+      "framework": "worldbuilding-pyramid-of-abstraction",
+      "id": "worldbuilding.pyramid.05",
+      "prompt": "Does a prologue about gods or cosmology give the reader no character and no scene?",
+      "stage_tags": [
+        "story-check"
+      ],
+      "title": "worldbuilding.pyramid.05"
+    },
+    "worldbuilding.split.01": {
+      "framework": "worldbuilding-three-part-split",
+      "id": "worldbuilding.split.01",
+      "prompt": "Does each part (physical setting, cultural setting, magic) hold the items your characters will actually run into?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.split.01"
+    },
+    "worldbuilding.split.02": {
+      "framework": "worldbuilding-three-part-split",
+      "id": "worldbuilding.split.02",
+      "prompt": "Does a change in one part ripple through the others, such as food customs into manners or materials into architecture?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.split.02"
+    },
+    "worldbuilding.split.03": {
+      "framework": "worldbuilding-three-part-split",
+      "id": "worldbuilding.split.03",
+      "prompt": "Do the chosen items make each other more interesting, with everything else left vague on purpose?",
+      "stage_tags": [
+        "story-worldbuild"
+      ],
+      "title": "worldbuilding.split.03"
+    }
+  },
+  "framework_count": 65,
+  "frameworks": {
+    "character-arc-types": {
+      "check_ids": [
+        "character.arc.01",
+        "character.arc.02",
+        "character.arc.03",
+        "character.arc.04"
+      ],
+      "description": ">",
+      "id": "character-arc-types",
+      "name": "character-arc-types"
+    },
+    "character-capability-design": {
+      "check_ids": [
+        "character.capability.01",
+        "character.capability.02",
+        "character.capability.03"
+      ],
+      "description": ">",
+      "id": "character-capability-design",
+      "name": "character-capability-design"
+    },
+    "character-first-entry": {
+      "check_ids": [
+        "character.entry.01",
+        "character.entry.02",
+        "character.entry.03",
+        "character.entry.04",
+        "character.entry.05"
+      ],
+      "description": ">",
+      "id": "character-first-entry",
+      "name": "character-first-entry"
+    },
+    "character-flaws-restrictions-limitations": {
+      "check_ids": [
+        "character.weakness.01",
+        "character.weakness.02",
+        "character.weakness.03",
+        "character.weakness.04"
+      ],
+      "description": ">",
+      "id": "character-flaws-restrictions-limitations",
+      "name": "character-flaws-restrictions-limitations"
+    },
+    "character-floating-outline-for-dialogue": {
+      "check_ids": [
+        "character.dialogue.01",
+        "character.dialogue.02",
+        "character.dialogue.03",
+        "character.dialogue.04"
+      ],
+      "description": ">",
+      "id": "character-floating-outline-for-dialogue",
+      "name": "character-floating-outline-for-dialogue"
+    },
+    "character-iconic-characters": {
+      "check_ids": [
+        "character.iconic.01",
+        "character.iconic.02",
+        "character.iconic.03",
+        "character.iconic.04"
+      ],
+      "description": ">",
+      "id": "character-iconic-characters",
+      "name": "character-iconic-characters"
+    },
+    "character-motivation-discovery-questions": {
+      "check_ids": [
+        "character.motivation.01",
+        "character.motivation.02",
+        "character.motivation.03"
+      ],
+      "description": ">",
+      "id": "character-motivation-discovery-questions",
+      "name": "character-motivation-discovery-questions"
+    },
+    "character-overused-trait-trap": {
+      "check_ids": [
+        "character.trait.01",
+        "character.trait.02",
+        "character.trait.03"
+      ],
+      "description": ">",
+      "id": "character-overused-trait-trap",
+      "name": "character-overused-trait-trap"
+    },
+    "character-presenting-a-character": {
+      "check_ids": [
+        "character.presenting.01",
+        "character.presenting.02",
+        "character.presenting.03",
+        "character.presenting.04"
+      ],
+      "description": ">",
+      "id": "character-presenting-a-character",
+      "name": "character-presenting-a-character"
+    },
+    "character-proactive-relatable-capable": {
+      "check_ids": [
+        "character.scales.01",
+        "character.scales.02",
+        "character.scales.03",
+        "character.scales.04"
+      ],
+      "description": ">",
+      "id": "character-proactive-relatable-capable",
+      "name": "character-proactive-relatable-capable"
+    },
+    "character-proactivity-toolkit": {
+      "check_ids": [
+        "character.proactive.01",
+        "character.proactive.02",
+        "character.proactive.03",
+        "character.proactive.04",
+        "character.proactive.05"
+      ],
+      "description": ">",
+      "id": "character-proactivity-toolkit",
+      "name": "character-proactivity-toolkit"
+    },
+    "character-relatability-toolkit": {
+      "check_ids": [
+        "character.relatable.01",
+        "character.relatable.02",
+        "character.relatable.03"
+      ],
+      "description": ">",
+      "id": "character-relatability-toolkit",
+      "name": "character-relatability-toolkit"
+    },
+    "character-villain-and-antihero-patterns": {
+      "check_ids": [
+        "character.villain.01",
+        "character.villain.02",
+        "character.villain.03"
+      ],
+      "description": ">",
+      "id": "character-villain-and-antihero-patterns",
+      "name": "character-villain-and-antihero-patterns"
+    },
+    "character-writing-unfamiliar-backgrounds": {
+      "check_ids": [
+        "character.background.01",
+        "character.background.02",
+        "character.background.03",
+        "character.background.04"
+      ],
+      "description": ">",
+      "id": "character-writing-unfamiliar-backgrounds",
+      "name": "character-writing-unfamiliar-backgrounds"
+    },
+    "foundations-alpha-beta-readers": {
+      "check_ids": [
+        "foundations.readers.01",
+        "foundations.readers.02"
+      ],
+      "description": ">",
+      "id": "foundations-alpha-beta-readers",
+      "name": "foundations-alpha-beta-readers"
+    },
+    "foundations-artist-mindset": {
+      "check_ids": [],
+      "description": ">",
+      "id": "foundations-artist-mindset",
+      "name": "foundations-artist-mindset"
+    },
+    "foundations-chef-not-cook": {
+      "check_ids": [
+        "foundations.chef.01",
+        "foundations.chef.02",
+        "foundations.chef.03"
+      ],
+      "description": ">",
+      "id": "foundations-chef-not-cook",
+      "name": "foundations-chef-not-cook"
+    },
+    "foundations-gardener-architect": {
+      "check_ids": [],
+      "description": ">",
+      "id": "foundations-gardener-architect",
+      "name": "foundations-gardener-architect"
+    },
+    "foundations-revision-guide": {
+      "check_ids": [
+        "foundations.revision.01",
+        "foundations.revision.02",
+        "foundations.revision.03",
+        "foundations.revision.04"
+      ],
+      "description": ">",
+      "id": "foundations-revision-guide",
+      "name": "foundations-revision-guide"
+    },
+    "foundations-writing-group-rules": {
+      "check_ids": [
+        "foundations.feedback.01",
+        "foundations.feedback.02",
+        "foundations.feedback.03"
+      ],
+      "description": ">",
+      "id": "foundations-writing-group-rules",
+      "name": "foundations-writing-group-rules"
+    },
+    "magic-first-law": {
+      "check_ids": [
+        "magic.first.01",
+        "magic.first.02",
+        "magic.first.03",
+        "magic.first.04"
+      ],
+      "description": ">",
+      "id": "magic-first-law",
+      "name": "magic-first-law"
+    },
+    "magic-hard-and-soft": {
+      "check_ids": [
+        "magic.hardsoft.01",
+        "magic.hardsoft.02",
+        "magic.hardsoft.03"
+      ],
+      "description": ">",
+      "id": "magic-hard-and-soft",
+      "name": "magic-hard-and-soft"
+    },
+    "magic-internal-and-external-logic": {
+      "check_ids": [
+        "magic.logic.01",
+        "magic.logic.02",
+        "magic.logic.03",
+        "magic.logic.04"
+      ],
+      "description": ">",
+      "id": "magic-internal-and-external-logic",
+      "name": "magic-internal-and-external-logic"
+    },
+    "magic-second-law": {
+      "check_ids": [
+        "magic.second.01",
+        "magic.second.02",
+        "magic.second.03",
+        "magic.second.04"
+      ],
+      "description": ">",
+      "id": "magic-second-law",
+      "name": "magic-second-law"
+    },
+    "magic-third-law": {
+      "check_ids": [
+        "magic.third.01",
+        "magic.third.02",
+        "magic.third.03"
+      ],
+      "description": ">",
+      "id": "magic-third-law",
+      "name": "magic-third-law"
+    },
+    "magic-worldbuilding": {
+      "check_ids": [],
+      "description": ">",
+      "id": "magic-worldbuilding",
+      "name": "magic-worldbuilding"
+    },
+    "magic-zeroth-law": {
+      "check_ids": [
+        "magic.zeroth.01",
+        "magic.zeroth.02"
+      ],
+      "description": ">",
+      "id": "magic-zeroth-law",
+      "name": "magic-zeroth-law"
+    },
+    "plot-archetypes": {
+      "check_ids": [
+        "plot.archetypes.01",
+        "plot.archetypes.02",
+        "plot.archetypes.03",
+        "plot.archetypes.04"
+      ],
+      "description": ">",
+      "id": "plot-archetypes",
+      "name": "plot-archetypes"
+    },
+    "plot-big-p-little-p": {
+      "check_ids": [
+        "plot.bigp.01",
+        "plot.bigp.02",
+        "plot.bigp.03"
+      ],
+      "description": ">",
+      "id": "plot-big-p-little-p",
+      "name": "plot-big-p-little-p"
+    },
+    "plot-causal-bridges": {
+      "check_ids": [
+        "plot.bridges.01",
+        "plot.bridges.02",
+        "plot.bridges.03",
+        "plot.bridges.04",
+        "plot.bridges.05"
+      ],
+      "description": ">",
+      "id": "plot-causal-bridges",
+      "name": "plot-causal-bridges"
+    },
+    "plot-cheer-moment-sanderlanche": {
+      "check_ids": [
+        "plot.cheer.01",
+        "plot.cheer.02",
+        "plot.cheer.03",
+        "plot.cheer.04"
+      ],
+      "description": ">",
+      "id": "plot-cheer-moment-sanderlanche",
+      "name": "plot-cheer-moment-sanderlanche"
+    },
+    "plot-climax-placement-aftermath": {
+      "check_ids": [
+        "plot.climax.01",
+        "plot.climax.02",
+        "plot.climax.03",
+        "plot.climax.04"
+      ],
+      "description": ">",
+      "id": "plot-climax-placement-aftermath",
+      "name": "plot-climax-placement-aftermath"
+    },
+    "plot-cold-open-microcosm": {
+      "check_ids": [
+        "plot.coldopen.01",
+        "plot.coldopen.02",
+        "plot.coldopen.03"
+      ],
+      "description": ">",
+      "id": "plot-cold-open-microcosm",
+      "name": "plot-cold-open-microcosm"
+    },
+    "plot-foreshadowing-twists": {
+      "check_ids": [
+        "plot.foreshadow.01",
+        "plot.foreshadow.02",
+        "plot.foreshadow.03",
+        "plot.foreshadow.04"
+      ],
+      "description": ">",
+      "id": "plot-foreshadowing-twists",
+      "name": "plot-foreshadowing-twists"
+    },
+    "plot-kinds-of-promises": {
+      "check_ids": [
+        "plot.promises.01",
+        "plot.promises.02",
+        "plot.promises.03",
+        "plot.promises.04",
+        "plot.promises.05"
+      ],
+      "description": ">",
+      "id": "plot-kinds-of-promises",
+      "name": "plot-kinds-of-promises"
+    },
+    "plot-layering-conflict": {
+      "check_ids": [
+        "plot.layering.01",
+        "plot.layering.02",
+        "plot.layering.03",
+        "plot.layering.04",
+        "plot.layering.05"
+      ],
+      "description": ">",
+      "id": "plot-layering-conflict",
+      "name": "plot-layering-conflict"
+    },
+    "plot-outline-interwoven-cycles": {
+      "check_ids": [
+        "plot.cycles.01",
+        "plot.cycles.02",
+        "plot.cycles.03",
+        "plot.cycles.04"
+      ],
+      "description": ">",
+      "id": "plot-outline-interwoven-cycles",
+      "name": "plot-outline-interwoven-cycles"
+    },
+    "plot-payoff-deniability-forgotten-promise": {
+      "check_ids": [
+        "plot.payoff.01",
+        "plot.payoff.02",
+        "plot.payoff.03",
+        "plot.payoff.04"
+      ],
+      "description": ">",
+      "id": "plot-payoff-deniability-forgotten-promise",
+      "name": "plot-payoff-deniability-forgotten-promise"
+    },
+    "plot-promise-progress-payoff": {
+      "check_ids": [
+        "plot.ppp.01",
+        "plot.ppp.02",
+        "plot.ppp.03",
+        "plot.ppp.04"
+      ],
+      "description": ">",
+      "id": "plot-promise-progress-payoff",
+      "name": "plot-promise-progress-payoff"
+    },
+    "plot-reveal-boundaries": {
+      "check_ids": [
+        "plot.reveals.01",
+        "plot.reveals.02",
+        "plot.reveals.03",
+        "plot.reveals.04",
+        "plot.reveals.05"
+      ],
+      "description": ">",
+      "id": "plot-reveal-boundaries",
+      "name": "plot-reveal-boundaries"
+    },
+    "plot-scale-of-plot": {
+      "check_ids": [
+        "plot.scale.01",
+        "plot.scale.02",
+        "plot.scale.03"
+      ],
+      "description": ">",
+      "id": "plot-scale-of-plot",
+      "name": "plot-scale-of-plot"
+    },
+    "plot-story-circle": {
+      "check_ids": [
+        "plot.circle.01",
+        "plot.circle.02",
+        "plot.circle.03",
+        "plot.circle.04"
+      ],
+      "description": ">",
+      "id": "plot-story-circle",
+      "name": "plot-story-circle"
+    },
+    "plot-structure-model": {
+      "check_ids": [],
+      "description": ">",
+      "id": "plot-structure-model",
+      "name": "plot-structure-model"
+    },
+    "plot-three-act-structure": {
+      "check_ids": [
+        "plot.threeact.01",
+        "plot.threeact.02",
+        "plot.threeact.03",
+        "plot.threeact.04",
+        "plot.threeact.05"
+      ],
+      "description": ">",
+      "id": "plot-three-act-structure",
+      "name": "plot-three-act-structure"
+    },
+    "plot-try-fail-cycle": {
+      "check_ids": [
+        "plot.tryfail.01",
+        "plot.tryfail.02",
+        "plot.tryfail.03",
+        "plot.tryfail.04",
+        "plot.tryfail.05"
+      ],
+      "description": ">",
+      "id": "plot-try-fail-cycle",
+      "name": "plot-try-fail-cycle"
+    },
+    "plot-twists-promise-and-wish": {
+      "check_ids": [
+        "plot.twist.01",
+        "plot.twist.02",
+        "plot.twist.03",
+        "plot.twist.04"
+      ],
+      "description": ">",
+      "id": "plot-twists-promise-and-wish",
+      "name": "plot-twists-promise-and-wish"
+    },
+    "plot-types-of-progress": {
+      "check_ids": [
+        "plot.progress.01",
+        "plot.progress.02",
+        "plot.progress.03",
+        "plot.progress.04"
+      ],
+      "description": ">",
+      "id": "plot-types-of-progress",
+      "name": "plot-types-of-progress"
+    },
+    "plot-yes-but-no-and": {
+      "check_ids": [
+        "plot.yesbut.01",
+        "plot.yesbut.02",
+        "plot.yesbut.03",
+        "plot.yesbut.04"
+      ],
+      "description": ">",
+      "id": "plot-yes-but-no-and",
+      "name": "plot-yes-but-no-and"
+    },
+    "prose-ai-tells": {
+      "check_ids": [
+        "prose.tells.01",
+        "prose.tells.02",
+        "prose.tells.03",
+        "prose.tells.04",
+        "prose.tells.05",
+        "prose.tells.06",
+        "prose.tells.07",
+        "prose.tells.08",
+        "prose.tells.09",
+        "prose.tells.10",
+        "prose.tells.11",
+        "prose.tells.12",
+        "prose.tells.13",
+        "prose.tells.14",
+        "prose.tells.15",
+        "prose.tells.16",
+        "prose.tells.17",
+        "prose.tells.18",
+        "prose.tells.19",
+        "prose.tells.20",
+        "prose.tells.21",
+        "prose.tells.22",
+        "prose.tells.23",
+        "prose.tells.24",
+        "prose.tells.25"
+      ],
+      "description": ">",
+      "id": "prose-ai-tells",
+      "name": "prose-ai-tells"
+    },
+    "prose-craft": {
+      "check_ids": [
+        "prose.craft.01",
+        "prose.craft.02",
+        "prose.craft.03",
+        "prose.craft.04",
+        "prose.craft.05",
+        "prose.craft.06",
+        "prose.craft.07",
+        "prose.craft.08",
+        "prose.craft.09",
+        "prose.craft.10",
+        "prose.craft.11"
+      ],
+      "description": ">",
+      "id": "prose-craft",
+      "name": "prose-craft"
+    },
+    "scene-access-limits": {
+      "check_ids": [
+        "scene.access.01",
+        "scene.access.02",
+        "scene.access.03",
+        "scene.access.04",
+        "scene.access.05"
+      ],
+      "description": ">",
+      "id": "scene-access-limits",
+      "name": "scene-access-limits"
+    },
+    "scene-and-sequel": {
+      "check_ids": [
+        "scene.sequel.01",
+        "scene.sequel.02",
+        "scene.sequel.03",
+        "scene.sequel.04"
+      ],
+      "description": ">",
+      "id": "scene-and-sequel",
+      "name": "scene-and-sequel"
+    },
+    "scene-craft": {
+      "check_ids": [],
+      "description": ">",
+      "id": "scene-craft",
+      "name": "scene-craft"
+    },
+    "scene-dialogue-behavior": {
+      "check_ids": [
+        "scene.dialogue.01",
+        "scene.dialogue.02",
+        "scene.dialogue.03",
+        "scene.dialogue.04",
+        "scene.dialogue.05"
+      ],
+      "description": ">",
+      "id": "scene-dialogue-behavior",
+      "name": "scene-dialogue-behavior"
+    },
+    "show-dont-tell": {
+      "check_ids": [
+        "scene.show.01",
+        "scene.show.02",
+        "scene.show.03"
+      ],
+      "description": ">",
+      "id": "show-dont-tell",
+      "name": "show-dont-tell"
+    },
+    "viewpoint-and-tense": {
+      "check_ids": [
+        "scene.pov.01",
+        "scene.pov.02",
+        "scene.pov.03",
+        "scene.pov.04"
+      ],
+      "description": ">",
+      "id": "viewpoint-and-tense",
+      "name": "viewpoint-and-tense"
+    },
+    "worldbuilding-gorilla-in-the-phone-booth": {
+      "check_ids": [
+        "worldbuilding.gorilla.01",
+        "worldbuilding.gorilla.02",
+        "worldbuilding.gorilla.03",
+        "worldbuilding.gorilla.04"
+      ],
+      "description": ">",
+      "id": "worldbuilding-gorilla-in-the-phone-booth",
+      "name": "worldbuilding-gorilla-in-the-phone-booth"
+    },
+    "worldbuilding-hollow-iceberg": {
+      "check_ids": [
+        "worldbuilding.iceberg.01",
+        "worldbuilding.iceberg.02",
+        "worldbuilding.iceberg.03"
+      ],
+      "description": ">",
+      "id": "worldbuilding-hollow-iceberg",
+      "name": "worldbuilding-hollow-iceberg"
+    },
+    "worldbuilding-idea-intersection": {
+      "check_ids": [
+        "worldbuilding.ideas.01",
+        "worldbuilding.ideas.02",
+        "worldbuilding.ideas.03",
+        "worldbuilding.ideas.04"
+      ],
+      "description": ">",
+      "id": "worldbuilding-idea-intersection",
+      "name": "worldbuilding-idea-intersection"
+    },
+    "worldbuilding-learning-curve-and-exposition": {
+      "check_ids": [
+        "worldbuilding.curve.01",
+        "worldbuilding.curve.02",
+        "worldbuilding.curve.03"
+      ],
+      "description": ">",
+      "id": "worldbuilding-learning-curve-and-exposition",
+      "name": "worldbuilding-learning-curve-and-exposition"
+    },
+    "worldbuilding-naming": {
+      "check_ids": [
+        "worldbuilding.naming.01",
+        "worldbuilding.naming.02",
+        "worldbuilding.naming.03",
+        "worldbuilding.naming.04",
+        "worldbuilding.naming.05"
+      ],
+      "description": ">",
+      "id": "worldbuilding-naming",
+      "name": "worldbuilding-naming"
+    },
+    "worldbuilding-pyramid-of-abstraction": {
+      "check_ids": [
+        "worldbuilding.pyramid.01",
+        "worldbuilding.pyramid.02",
+        "worldbuilding.pyramid.03",
+        "worldbuilding.pyramid.04",
+        "worldbuilding.pyramid.05"
+      ],
+      "description": ">",
+      "id": "worldbuilding-pyramid-of-abstraction",
+      "name": "worldbuilding-pyramid-of-abstraction"
+    },
+    "worldbuilding-three-part-split": {
+      "check_ids": [
+        "worldbuilding.split.01",
+        "worldbuilding.split.02",
+        "worldbuilding.split.03"
+      ],
+      "description": ">",
+      "id": "worldbuilding-three-part-split",
+      "name": "worldbuilding-three-part-split"
+    },
+    "worldbuilding-viewpoint-filtered-description": {
+      "check_ids": [
+        "worldbuilding.filtered.01",
+        "worldbuilding.filtered.02",
+        "worldbuilding.filtered.03",
+        "worldbuilding.filtered.04"
+      ],
+      "description": ">",
+      "id": "worldbuilding-viewpoint-filtered-description",
+      "name": "worldbuilding-viewpoint-filtered-description"
+    },
+    "worldbuilding-worldbuilders-disease": {
+      "check_ids": [
+        "worldbuilding.disease.01",
+        "worldbuilding.disease.02",
+        "worldbuilding.disease.03"
+      ],
+      "description": ">",
+      "id": "worldbuilding-worldbuilders-disease",
+      "name": "worldbuilding-worldbuilders-disease"
+    }
+  },
+  "prose_ai_tells_guidance": "---\nname: prose-ai-tells\nmetadata:\n  type: other\ndescription: >\n  Use when drafting fiction or asked to humanize, de-slop, or check machine-sounding prose. Detects and avoids over-explanation, stock rhythms, stilted dialogue, and narration that states the subtext.\n---\n\n# Prose AI Tells\n\nA model writes the choice that fits the widest range of readers and scenes. A human writer chooses for one reader and one scene, so their choices are uneven and specific. Every pattern here is a default choice, a way of sounding finished without adding anything.\n\nTwo rules follow. Every sentence you keep must give the reader something new. A tell counts in proportion to how rarely a careful writer would do it on purpose, so a few patterns justify an edit on one sighting and the rest need company from other tells in the same passage.\n\nTaking the tells out makes prose clean, not good. A passage with none of these patterns can still have no mind in it, no detail that belongs to it, and one temperature throughout. For what to put in, load `prose-craft`.\n\nThe full list, with fiction examples, is in `patterns.md` next to this file. Load it for a detection pass or when you need an example.\n\n## Avoid mode (while drafting)\n\nKeep these out of new prose from the start:\n\n1. **Not X but Y.** Do not deny something nobody claimed so the real thing sounds bigger. Say the real thing.\n2. **Interpretive closers.** Do not end a beat or a scene with a line that explains what it meant.\n3. **Aphorisms in the narration.** Do not hand the reader a wise saying in place of the specific moment.\n4. **Narrated significance.** Do not announce that a moment mattered (\"little did she know\"). Show the consequence.\n5. **Forced triads.** Do not list in threes unless there are three.\n6. **Same-subject runs.** Do not start four sentences in a row with the same word out of habit.\n7. **Reaction riders.** Do not bolt a phrase onto an action to explain it (\"..., his silence speaking volumes\").\n8. **Stacked hedges.** Do not soften every perception with seemed, almost, somehow, and a kind of.\n9. **Named emotion after a shown one.** If the gesture shows the feeling, do not add a sentence that names it. Avoid \"a flicker of\" and \"a mix of\".\n10. **Dialogue that states the subtext.** Let the line carry the feeling without naming it.\n11. **Wrapper text.** Deliver the prose. No greeting, no framing line, no offer to continue.\n12. **Description by denial.** Do not describe a thing by what it did not do or was not. Say what happened.\n13. **Hollow depth.** Do not write a line that sounds meaningful and states nothing (\"something shifted between them\"). Say what changed.\n14. **Reflex comparisons.** Do not reach for \"like a\", \"as if\", or \"the way a\" where the literal sentence would do.\n\nAvoiding one habit often produces its nearest cousin: a named emotion becomes a tight chest, a cut explanation becomes a comparison, a banned phrase becomes its synonym. Replace a default with the specific thing, not with the next default.\n\n## Detect mode (review and revise)\n\n1. Read the whole passage once before marking anything.\n2. Mark each tell. Look at paragraph shape, not only sentences: three parallel beats, or the same closer after every scene, is the same tell at a larger scale.\n3. Report each finding with the quoted text, where it is, the pattern, and a suggested fix. Report only what you would act on. If you looked at something and decided it is fine, leave it out of the list; do not report a device you are keeping.\n4. In review, report. In revise, apply the fix: state the point directly, merge or vary sentences, or cut the line. Keep the writer's events, characters, and facts. Do not add story facts to repair a sentence.\n5. Check the result: read it aloud, then search again for the tells that survive a rewrite (not X but Y, closers, triads, repeated openings, dashes) and for the cousins a rewrite introduces (body reports, comparisons, denials). The habit counter `habits.py` in the `story-check` skill folder lists several of these with line numbers.\n\nIf the writer gives a sample of their own prose, match its sentence length, word choice, and punctuation. The sample overrides the patterns here, including the dash rule.\n\n## When not to flag\n\n- **Dialogue and in-world text.** A character may say anything. Flag a pattern in speech only when every character speaks in the same polished rhythm, or when the speech explains what the scene already showed.\n- **Deliberate repetition.** Repeated openings used for rhythm or emphasis, and refrains.\n- **A short paragraph that lands.** A one-line paragraph is a normal device. Flag it only when it restates or explains the beat before it.\n- **Dashes for interruption** in dialogue, and in a writer's own style.\n- **A real contrast.** Keep a \"not X\" when a character or the narrator corrects a belief that was actually stated or held.\n- **Real uncertainty.** A hedge is fine when the point-of-view character really cannot tell.\n- **Text before late 2022** and anything the writer wrote and can explain.\n\nOne tell is a hint. Several together, in one passage, are the signal. Do not rewrite a passage to remove a single weak tell.\n\n## Checks\n\nEach check is one pattern from `patterns.md`, with the same number. Weak patterns count only when they appear with others.\n\n- `prose.tells.01` Not X but Y: a contrast that denies something nobody claimed.\n- `prose.tells.02` A closer that explains the beat the scene already showed.\n- `prose.tells.03` An aphorism in the narration in place of the character's actual state.\n- `prose.tells.04` Arguing with no one: the narration rejects a reading nobody offered.\n- `prose.tells.05` Forced triads: lists of three by reflex.\n- `prose.tells.06` Repeated sentence openings in a run.\n- `prose.tells.07` Dashes as the universal connector (weak alone).\n- `prose.tells.08` Stacked hedges on one perception (weak alone).\n- `prose.tells.09` Narrated significance: the narration announces that a moment matters instead of showing its consequence.\n- `prose.tells.10` Reaction riders: an appended clause that tells the reader what to feel about a simple action.\n- `prose.tells.11` Stock AI words (weak alone, strong in groups).\n- `prose.tells.12` Chatbot wrapper text around the prose.\n- `prose.tells.13` An emotion named right after it is shown.\n- `prose.tells.14` \"A flicker of\" and \"a mix of\" emotions.\n- `prose.tells.15` Dialogue that states its own subtext.\n- `prose.tells.16` Stock body reactions, and feeling always reported from the body (weak alone).\n- `prose.tells.17` Stock atmosphere lines, and an offstage sound dropped into a pause (weak alone).\n- `prose.tells.18` Tag and gesture filler between lines of dialogue (weak alone).\n- `prose.tells.19` Reflex comparisons: stacked similes, or one in most paragraphs (weak alone).\n- `prose.tells.20` One register for every speaker (weak alone; whole-chapter pass only).\n- `prose.tells.21` Lines that answer each other in tidy pairs, often echoing the last line's wording.\n- `prose.tells.22` A cornered character explains their position in a tidy speech that briefs the reader.\n- `prose.tells.23` Description by denial: narration that says what did not happen or what a thing was not (weak alone).\n- `prose.tells.24` Hollow depth: a line or image that sounds meaningful and states nothing exact.\n- `prose.tells.25` One temperature: every scene quiet, every speaker oblique, every ending a held image (whole-chapter pass only).\n\n## Report format\n\n```\n1. \"<quoted text>\" (chapter or line)\n   Pattern: <name>\n   Fix: <what to do>\n```\n\nEnd with a one-line count and the two or three patterns that recur most, so the writer can watch for them in their own drafting.\n",
+  "prose_craft_guidance": "---\nname: prose-craft\nmetadata:\n  type: framework\ndescription: >\n  Use when prose is clean but flat, a scene reads like a screenplay or a summary, the viewpoint character has no inner life on the page, details feel generic, every moment gets the same weight, or a draft sounds competent and written by nobody. Gives the choices that make narration alive: a mind on the page, the detail that could only be here, exact sentences, proportion, and range.\n---\n\n# Prose Craft\n\nTaking the faults out of a passage leaves it clean, not alive. Prose reads as written by someone when its sentences show choices made for this scene and this character: what to notice, what to think, what to skip, where to slow down. A default is the choice that would do for any scene. This skill is about making the specific one.\n\nA worked before-and-after for each section is in `examples.md` next to this file. Load it when you need to see the difference.\n\n## Put a mind on the page\n\nIn first person and close third, the narration is the viewpoint character's experience. A camera records what happens. A character notices some things and misses others, judges what they see, wants something from it, and gets part of it wrong.\n\n- **Perception carries judgment.** What the character notices arrives with what they make of it, in their own vocabulary, with no \"she thought\" in front. Filmed: the clerk's desk was clean. Lived: the clerk's desk was clean, so somebody else was doing his work.\n- **Let them think.** Working something out, rationalizing, rehearsing the next sentence, remembering what the thing in front of them calls up, changing their mind. Keep it specific and partial.\n- **A thought is not an explanation.** An explanation belongs to the author and tells the reader what the scene means. A thought belongs to the character: it can be mistaken, and it leads to what they do next. If a reflection could not be wrong and changes nothing, it is a caption.\n- **Want and dread drive the scene.** The character wants something now and is afraid of something else. The reader should feel both before the scene turns, through what the character attends to.\n- **Carry feeling through attention and action.** A label (\"she was afraid\") and a report from the body (tight chest, held breath, racing pulse) are the two defaults. Stronger: what the feeling makes this character notice, avoid, do badly, or think about instead. When the character would know what they feel, they can say it plainly in their own words; the fault is the narrator's label laid over a feeling already shown.\n- **Move closer and further.** Stand back to summarize routine. Come in close where it matters. A chapter held at one distance, all outside or all inside, goes flat.\n\nPutting a mind on the page does not mean a row of rhetorical questions, a thought in italics in every paragraph, \"she realized that\" followed by the theme, or the character briefing the reader on what they already know.\n\n## Choose the detail\n\n- **Go past the first one.** The first detail to arrive is the one any writer would use for any such place. Ask what is here that would be nowhere else, and what this person notices because of their trade, their history, and what they want right now.\n- **Make it do a job.** A detail earns its place when it shows who is looking, changes what someone does, carries history, or sets up something later. One that works beats three that decorate. Not every object needs a habit or a backstory attached.\n\n## Say the exact thing\n\n- **The literal sentence first.** The right noun and verb do more than an adjective and a simile. Use a comparison only when it shows something the literal sentence cannot, and take it from the character's world.\n- **Describe what is there and what happens.** Description built from denials (\"it did not rush\", \"it was not loud, exactly\") gives the reader nothing to see.\n- **Every sentence states something.** For any line that sounds good, say what it literally claims or what a reader would picture. If you cannot, or the picture is impossible, it is decoration.\n- **Put the weight at the end.** The last words of a sentence and the last sentence of a paragraph are where the stress falls. Put the new or important thing there.\n- **Let length follow the moment.** A long sentence can carry a chain of perceptions or a thought that will not stop. A short one stops. Vary them because the content varies, not on a pattern.\n\n## Proportion\n\n- **Three speeds.** A scene moves moment by moment. A summary covers an hour or a year in a few lines, and can carry as much voice as a scene. A skip leaves it out. A chapter that uses only the first has no shape.\n- **Spend the words where the scene turns.** The approach is short or gone. Start where the pressure starts. Stop once the change has happened; do not walk the character out of the room.\n- **Uneven on purpose.** Scenes and paragraphs differ in length because what they hold differs.\n- **Vary how scenes open and close.** A scene can open on a thought, a line of speech, or the middle of an action as well as on the setting. It can end on a line of dialogue, a decision, an interruption, or an action begun. Ending every scene on a quiet image is a habit, and so is opening every scene with the weather or the light.\n\n## Range\n\n- **Not everything is restrained.** Somebody says the blunt thing. Something is funny, or ugly, or goes on too long. A loud scene is loud. When every exchange is oblique and every feeling understated, the restraint is the default.\n- **Change the temperature** from one scene to the next.\n- **One thing the plan did not predict.** A remark, an object, a reaction that surprises and is still right for these people.\n\n## Across chapters\n\nA device that works once wears out by the third use. Compare the chapter with the ones before it: how each opens, how each closes, the comparisons and sentence shapes it leans on, what the viewpoint character does when upset. Change at least the opening and the closing.\n\n## Reworking a flat passage\n\nPolishing words does not fix a passage that was never imagined. Go back into the moment: what does the character want here, what do they see, what do they think it means, what are they wrong about? Then write the passage again whole, with the same events and facts, at about the same length. Do not decorate the old sentences.\n\nBefore reworking anything, note what in it is already alive (a joke, a line with an edge, an odd exact detail) and carry it over. Structure and correctness are easy to add and personality is easy to lose; a rework that comes out better built and duller has gone backward.\n\n## Checks\n\n- `prose.craft.01` For each scene, where on the page does the viewpoint character want, judge, or think something through? A scene of only actions, objects, and speech reads as filmed.\n- `prose.craft.02` For each reflection, is it the character's (partial, possibly wrong, leading to what they do next), or the author's caption on the scene?\n- `prose.craft.03` How is each strong feeling carried? If mostly by labels or body reports (chest, breath, pulse, stomach), find what the feeling makes this character notice, avoid, or do.\n- `prose.craft.04` Take the most prominent details. Could each sit unchanged in another story, and does each do a job (show who is looking, change an action, carry history, set something up)?\n- `prose.craft.05` Does any sentence or image sound meaningful without stating anything exact? Say what it literally claims or what a reader would picture.\n- `prose.craft.06` Where does the chapter spend its words? Does the moment that turns each scene get the most room, with routine summarized or skipped?\n- `prose.craft.07` Is description built from what is present and what happens, or from denials and reflex comparisons?\n- `prose.craft.08` Do the scenes differ in temperature, and does anyone say or do something blunt, funny, ugly, or unplanned?\n- `prose.craft.09` Against the earlier chapters, does this one open and close in a different way, and avoid leaning on the same devices?\n- `prose.craft.10` Which passage would a reader skim, and which is most alive? Quote both. Is the chapter's key moment the alive one?\n- `prose.craft.11` What would a reader repeat to someone (a joke, an edged line, an exact odd detail)? Quote them. Against an earlier version, is anything of that kind gone with nothing as alive in its place?\n\n## Cautions and exceptions\n\n- A deliberately external style is legitimate: hard-boiled narration, fable, a storyteller who stays outside, a minimalism the writer chose. Its life then comes from selection and voice, so the checks on detail, exactness, and proportion still apply and `prose.craft.01` does not.\n- These are ways of seeing a draft, not rules for writing one. A writer who knows why a habit deadens a page can break any of them on purpose.\n- None of this is a quota. One thought where it counts, one detail that works. A thought in every paragraph and a striking detail in every sentence is a new default.\n- The writer's voice file and their own pages come before anything here.\n- This is line-level craft from common editing practice, not from the lecture series behind the plot and character frameworks.\n- Related: `prose-ai-tells` for what to take out, `show-dont-tell` for how much room a trait deserves, `worldbuilding-viewpoint-filtered-description` for setting, `scene-dialogue-behavior` for speech.\n",
+  "schema_version": 1,
+  "source": "fiction-craft-skills",
+  "stage_map": {
+    "story-cast": [
+      "character.entry.04",
+      "character.scales.01",
+      "character.scales.02",
+      "character.scales.03",
+      "character.scales.04",
+      "character.motivation.01",
+      "character.motivation.02",
+      "character.motivation.03",
+      "character.weakness.01",
+      "character.weakness.02",
+      "character.weakness.03",
+      "character.weakness.04",
+      "character.capability.01",
+      "character.capability.02",
+      "character.capability.03",
+      "character.villain.01",
+      "character.villain.02",
+      "character.villain.03",
+      "character.background.01",
+      "character.background.02",
+      "character.background.03",
+      "character.background.04",
+      "character.iconic.04",
+      "character.trait.03",
+      "character.presenting.01",
+      "character.presenting.04",
+      "character.proactive.02",
+      "character.proactive.05"
+    ],
+    "story-check": [
+      "character.entry.01",
+      "character.entry.02",
+      "character.entry.03",
+      "character.entry.04",
+      "character.entry.05",
+      "scene.access.01",
+      "scene.access.02",
+      "scene.access.03",
+      "scene.access.04",
+      "scene.access.05",
+      "plot.bridges.01",
+      "plot.bridges.02",
+      "plot.bridges.03",
+      "plot.bridges.04",
+      "plot.bridges.05",
+      "plot.reveals.01",
+      "plot.reveals.02",
+      "plot.reveals.03",
+      "plot.reveals.04",
+      "plot.reveals.05",
+      "scene.dialogue.01",
+      "scene.dialogue.02",
+      "scene.dialogue.03",
+      "scene.dialogue.04",
+      "scene.dialogue.05",
+      "plot.ppp.01",
+      "plot.ppp.02",
+      "plot.ppp.03",
+      "plot.ppp.04",
+      "plot.promises.01",
+      "plot.promises.02",
+      "plot.promises.03",
+      "plot.promises.04",
+      "plot.promises.05",
+      "plot.bigp.02",
+      "plot.bigp.03",
+      "plot.progress.03",
+      "plot.coldopen.01",
+      "plot.threeact.01",
+      "plot.threeact.02",
+      "plot.threeact.03",
+      "plot.threeact.04",
+      "plot.threeact.05",
+      "plot.tryfail.01",
+      "plot.tryfail.02",
+      "plot.tryfail.03",
+      "plot.tryfail.04",
+      "plot.tryfail.05",
+      "plot.yesbut.01",
+      "plot.yesbut.02",
+      "plot.yesbut.03",
+      "plot.yesbut.04",
+      "plot.cheer.01",
+      "plot.cheer.02",
+      "plot.cheer.03",
+      "plot.cheer.04",
+      "plot.climax.01",
+      "plot.climax.02",
+      "plot.climax.03",
+      "plot.climax.04",
+      "plot.foreshadow.01",
+      "plot.foreshadow.02",
+      "plot.foreshadow.03",
+      "plot.foreshadow.04",
+      "plot.layering.01",
+      "plot.layering.02",
+      "plot.layering.03",
+      "plot.layering.04",
+      "plot.layering.05",
+      "plot.payoff.01",
+      "plot.payoff.02",
+      "plot.payoff.03",
+      "plot.payoff.04",
+      "plot.twist.01",
+      "plot.twist.02",
+      "plot.twist.03",
+      "plot.twist.04",
+      "character.scales.02",
+      "character.proactive.01",
+      "character.proactive.02",
+      "character.proactive.03",
+      "character.proactive.04",
+      "character.proactive.05",
+      "character.relatable.01",
+      "character.relatable.02",
+      "character.relatable.03",
+      "character.villain.01",
+      "character.villain.02",
+      "character.villain.03",
+      "character.dialogue.01",
+      "character.dialogue.02",
+      "character.dialogue.03",
+      "character.dialogue.04",
+      "character.presenting.01",
+      "character.presenting.02",
+      "character.presenting.03",
+      "character.presenting.04",
+      "character.trait.01",
+      "character.trait.02",
+      "character.trait.03",
+      "character.arc.01",
+      "character.arc.02",
+      "character.arc.03",
+      "character.capability.03",
+      "character.weakness.02",
+      "character.weakness.03",
+      "character.background.01",
+      "character.background.02",
+      "character.background.03",
+      "character.background.04",
+      "magic.first.01",
+      "magic.first.02",
+      "magic.first.03",
+      "magic.first.04",
+      "magic.second.02",
+      "magic.logic.04",
+      "worldbuilding.gorilla.01",
+      "worldbuilding.gorilla.02",
+      "worldbuilding.gorilla.03",
+      "worldbuilding.gorilla.04",
+      "worldbuilding.curve.01",
+      "worldbuilding.curve.02",
+      "worldbuilding.curve.03",
+      "worldbuilding.filtered.01",
+      "worldbuilding.filtered.02",
+      "worldbuilding.filtered.03",
+      "worldbuilding.filtered.04",
+      "worldbuilding.pyramid.01",
+      "worldbuilding.pyramid.02",
+      "worldbuilding.pyramid.03",
+      "worldbuilding.pyramid.04",
+      "worldbuilding.pyramid.05",
+      "scene.pov.01",
+      "scene.pov.02",
+      "scene.pov.03",
+      "scene.pov.04",
+      "scene.sequel.01",
+      "scene.sequel.02",
+      "scene.sequel.03",
+      "scene.sequel.04",
+      "scene.show.01",
+      "scene.show.02",
+      "scene.show.03",
+      "prose.craft.01",
+      "prose.craft.02",
+      "prose.craft.03",
+      "prose.craft.04",
+      "prose.craft.05",
+      "prose.craft.06",
+      "prose.craft.07",
+      "prose.craft.08",
+      "prose.craft.09",
+      "prose.craft.10",
+      "prose.craft.11",
+      "prose.tells.01",
+      "prose.tells.02",
+      "prose.tells.03",
+      "prose.tells.04",
+      "prose.tells.05",
+      "prose.tells.06",
+      "prose.tells.07",
+      "prose.tells.08",
+      "prose.tells.09",
+      "prose.tells.10",
+      "prose.tells.11",
+      "prose.tells.12",
+      "prose.tells.13",
+      "prose.tells.14",
+      "prose.tells.15",
+      "prose.tells.16",
+      "prose.tells.17",
+      "prose.tells.18",
+      "prose.tells.19",
+      "prose.tells.20",
+      "prose.tells.21",
+      "prose.tells.22",
+      "prose.tells.23",
+      "prose.tells.24",
+      "prose.tells.25",
+      "foundations.feedback.01",
+      "foundations.feedback.02",
+      "foundations.feedback.03",
+      "foundations.readers.01",
+      "foundations.readers.02"
+    ],
+    "story-continue": [
+      "plot.ppp.02",
+      "plot.promises.05",
+      "plot.progress.03",
+      "character.proactive.01",
+      "scene.sequel.04",
+      "prose.craft.09",
+      "prose.tells.13",
+      "prose.tells.15"
+    ],
+    "story-develop": [
+      "plot.bridges.01",
+      "plot.reveals.01",
+      "plot.bigp.01",
+      "plot.promises.01",
+      "plot.promises.03",
+      "plot.progress.01",
+      "plot.progress.02",
+      "plot.archetypes.01",
+      "plot.archetypes.02",
+      "character.scales.01",
+      "character.motivation.01",
+      "character.weakness.01",
+      "magic.hardsoft.01",
+      "worldbuilding.ideas.02",
+      "worldbuilding.ideas.03",
+      "scene.pov.01"
+    ],
+    "story-draft": [
+      "character.entry.01",
+      "character.entry.02",
+      "character.entry.03",
+      "character.entry.04",
+      "character.entry.05",
+      "scene.access.01",
+      "scene.access.02",
+      "scene.access.03",
+      "scene.access.05",
+      "scene.dialogue.01",
+      "scene.dialogue.02",
+      "scene.dialogue.04",
+      "scene.dialogue.05",
+      "plot.ppp.02",
+      "plot.promises.05",
+      "plot.layering.01",
+      "character.dialogue.02",
+      "character.dialogue.03",
+      "character.presenting.02",
+      "character.presenting.03",
+      "character.relatable.02",
+      "worldbuilding.filtered.02",
+      "worldbuilding.pyramid.01",
+      "worldbuilding.pyramid.04",
+      "worldbuilding.curve.02",
+      "scene.show.01",
+      "scene.pov.02",
+      "prose.craft.01",
+      "prose.craft.02",
+      "prose.craft.03",
+      "prose.craft.04",
+      "prose.craft.05",
+      "prose.craft.06",
+      "prose.craft.09",
+      "prose.craft.11",
+      "prose.tells.01",
+      "prose.tells.02",
+      "prose.tells.03",
+      "prose.tells.09",
+      "prose.tells.10",
+      "prose.tells.13",
+      "prose.tells.15",
+      "prose.tells.21",
+      "prose.tells.22",
+      "prose.tells.23",
+      "prose.tells.24"
+    ],
+    "story-learn": [
+      "foundations.chef.01",
+      "foundations.chef.02",
+      "foundations.chef.03"
+    ],
+    "story-plan/beats": [
+      "plot.bridges.01",
+      "plot.bridges.02",
+      "plot.bridges.03",
+      "plot.bridges.04",
+      "plot.bridges.05",
+      "scene.access.04",
+      "character.entry.01",
+      "character.entry.02",
+      "scene.dialogue.03",
+      "plot.ppp.02",
+      "plot.bigp.02",
+      "plot.progress.03",
+      "plot.progress.04",
+      "plot.coldopen.01",
+      "plot.coldopen.02",
+      "plot.coldopen.03",
+      "plot.threeact.01",
+      "plot.threeact.02",
+      "plot.threeact.03",
+      "plot.threeact.04",
+      "plot.threeact.05",
+      "plot.tryfail.01",
+      "plot.tryfail.02",
+      "plot.tryfail.03",
+      "plot.tryfail.05",
+      "plot.yesbut.01",
+      "plot.yesbut.02",
+      "plot.cheer.02",
+      "plot.cheer.03",
+      "plot.cheer.04",
+      "plot.climax.01",
+      "plot.climax.02",
+      "plot.climax.04",
+      "plot.foreshadow.01",
+      "plot.foreshadow.02",
+      "plot.foreshadow.03",
+      "plot.layering.01",
+      "plot.layering.03",
+      "plot.layering.04",
+      "plot.cycles.02",
+      "plot.cycles.03",
+      "plot.payoff.01",
+      "plot.payoff.02",
+      "plot.payoff.03",
+      "plot.payoff.04",
+      "plot.twist.01",
+      "plot.twist.02",
+      "plot.twist.03",
+      "plot.twist.04",
+      "plot.scale.03",
+      "character.arc.01",
+      "character.arc.02",
+      "character.proactive.03",
+      "character.proactive.04",
+      "character.dialogue.01",
+      "magic.first.02",
+      "magic.first.03",
+      "magic.first.04",
+      "worldbuilding.gorilla.01",
+      "worldbuilding.gorilla.02",
+      "worldbuilding.gorilla.03",
+      "worldbuilding.gorilla.04",
+      "scene.sequel.01",
+      "scene.sequel.02",
+      "scene.sequel.03",
+      "scene.sequel.04"
+    ],
+    "story-plan/spec": [
+      "plot.bridges.01",
+      "plot.bridges.02",
+      "plot.bridges.05",
+      "plot.reveals.01",
+      "plot.reveals.02",
+      "plot.reveals.03",
+      "plot.reveals.04",
+      "plot.reveals.05",
+      "plot.bigp.01",
+      "plot.bigp.03",
+      "plot.promises.01",
+      "plot.promises.02",
+      "plot.promises.03",
+      "plot.promises.04",
+      "plot.promises.05",
+      "plot.progress.01",
+      "plot.progress.02",
+      "plot.archetypes.01",
+      "plot.archetypes.02",
+      "plot.archetypes.03",
+      "plot.archetypes.04",
+      "plot.scale.01",
+      "plot.scale.02",
+      "plot.cheer.01",
+      "plot.layering.02",
+      "plot.cycles.01",
+      "plot.cycles.04",
+      "plot.payoff.01",
+      "plot.twist.01",
+      "plot.circle.01",
+      "plot.circle.02",
+      "plot.circle.03",
+      "plot.circle.04",
+      "character.scales.01",
+      "character.scales.02",
+      "character.scales.03",
+      "character.scales.04",
+      "character.motivation.01",
+      "character.motivation.02",
+      "character.motivation.03",
+      "character.arc.04",
+      "character.villain.01",
+      "character.villain.02",
+      "character.villain.03",
+      "character.weakness.01",
+      "character.weakness.02",
+      "character.weakness.03",
+      "character.weakness.04",
+      "character.capability.01",
+      "character.capability.02",
+      "character.iconic.01",
+      "character.iconic.02",
+      "character.iconic.03",
+      "character.iconic.04",
+      "magic.first.01",
+      "magic.second.01",
+      "magic.second.02",
+      "magic.second.03",
+      "magic.second.04",
+      "magic.hardsoft.01",
+      "magic.hardsoft.02",
+      "magic.hardsoft.03",
+      "worldbuilding.curve.03",
+      "scene.pov.01",
+      "scene.pov.03"
+    ],
+    "story-revise": [
+      "scene.dialogue.04",
+      "foundations.revision.01",
+      "foundations.revision.02",
+      "foundations.revision.03",
+      "foundations.revision.04",
+      "foundations.readers.02",
+      "prose.craft.01",
+      "prose.craft.02",
+      "prose.craft.03",
+      "prose.craft.05",
+      "prose.craft.07",
+      "prose.craft.11",
+      "prose.tells.01",
+      "prose.tells.02",
+      "prose.tells.03",
+      "prose.tells.04",
+      "prose.tells.05",
+      "prose.tells.06",
+      "prose.tells.07",
+      "prose.tells.08",
+      "prose.tells.09",
+      "prose.tells.10",
+      "prose.tells.11",
+      "prose.tells.12",
+      "prose.tells.13",
+      "prose.tells.14",
+      "prose.tells.15",
+      "prose.tells.16",
+      "prose.tells.17",
+      "prose.tells.18",
+      "prose.tells.19",
+      "prose.tells.20",
+      "prose.tells.21",
+      "prose.tells.22",
+      "prose.tells.23",
+      "prose.tells.24",
+      "prose.tells.25"
+    ],
+    "story-steer": [
+      "plot.ppp.04",
+      "plot.progress.01",
+      "character.scales.03"
+    ],
+    "story-voice": [
+      "scene.pov.01",
+      "scene.pov.04",
+      "worldbuilding.filtered.01"
+    ],
+    "story-worldbuild": [
+      "magic.first.01",
+      "magic.first.02",
+      "magic.first.03",
+      "magic.first.04",
+      "magic.hardsoft.01",
+      "magic.hardsoft.02",
+      "magic.hardsoft.03",
+      "magic.logic.01",
+      "magic.logic.02",
+      "magic.logic.03",
+      "magic.logic.04",
+      "magic.second.01",
+      "magic.second.02",
+      "magic.second.03",
+      "magic.second.04",
+      "magic.third.01",
+      "magic.third.02",
+      "magic.third.03",
+      "magic.zeroth.01",
+      "magic.zeroth.02",
+      "worldbuilding.ideas.01",
+      "worldbuilding.ideas.02",
+      "worldbuilding.ideas.03",
+      "worldbuilding.ideas.04",
+      "worldbuilding.split.01",
+      "worldbuilding.split.02",
+      "worldbuilding.split.03",
+      "worldbuilding.iceberg.01",
+      "worldbuilding.iceberg.02",
+      "worldbuilding.iceberg.03",
+      "worldbuilding.naming.01",
+      "worldbuilding.naming.02",
+      "worldbuilding.naming.03",
+      "worldbuilding.naming.04",
+      "worldbuilding.naming.05",
+      "worldbuilding.disease.01",
+      "worldbuilding.disease.02",
+      "worldbuilding.disease.03",
+      "worldbuilding.gorilla.01"
+    ]
+  }
+}
