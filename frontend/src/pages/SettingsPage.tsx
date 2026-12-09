@@ -3,16 +3,20 @@ import {
   Activity,
   ArrowDown,
   ArrowUp,
+  Check,
   CheckCircle2,
   Database,
   ExternalLink,
   FolderSync,
+  Loader2,
+  Pencil,
   Plus,
   RefreshCw,
   Save,
   Trash2,
 } from 'lucide-react'
 import { api } from '../api/client'
+import { useRunStream } from '../hooks/useRunStream'
 import type {
   HealthResponse,
   ModelSlotRow,
@@ -40,6 +44,14 @@ export function SettingsPage({
   const [slots, setSlots] = useState<Record<string, ModelTarget[]>>({})
   const [runs, setRuns] = useState<RunRecord[]>([])
   const [drifts, setDrifts] = useState<Array<{ rel_path: string; status: string }>>([])
+  const [syncRunId, setSyncRunId] = useState<string | null>(null)
+  const { run: syncRun, activeNode: syncNode, refreshRun: refreshSyncRun } = useRunStream(syncRunId)
+
+  // Inline provider edit state
+  const [editingProvId, setEditingProvId] = useState<string | null>(null)
+  const [editProvUrl, setEditProvUrl] = useState('')
+  const [editProvKey, setEditProvKey] = useState('')
+  const [editProvEnabled, setEditProvEnabled] = useState(true)
 
   // Langfuse state
   const [lfEnabled, setLfEnabled] = useState(false)
@@ -124,6 +136,25 @@ export function SettingsPage({
     const res = await api.syncScan(project.id)
     setDrifts(res.drifts)
   }
+
+  const handleStartSyncApply = async () => {
+    if (!project) return
+    const started = await api.startRun(project.id, 'adopt_sync', { mode: 'sync' })
+    setSyncRunId(started.run_id)
+  }
+
+  const handleApproveSync = async (approved: boolean) => {
+    if (!syncRunId) return
+    await api.resumeRun(syncRunId, { approved })
+    await refreshSyncRun()
+    if (approved && project) {
+      const res = await api.syncScan(project.id)
+      setDrifts(res.drifts)
+    }
+  }
+
+  const syncGate =
+    syncRun?.status === 'interrupted' && syncRun.interrupt?.gate === 'adopt_sync_approval' ? syncRun.interrupt : null
 
   return (
     <div className="mx-auto flex h-full max-w-5xl flex-col gap-6 overflow-y-auto p-6">
@@ -258,7 +289,23 @@ export function SettingsPage({
 
           {drifts.length > 0 && (
             <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs">
-              <div className="font-semibold text-amber-300">{drifts.length} changed file(s) detected on disk:</div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-semibold text-amber-300">{drifts.length} changed file(s) detected on disk:</div>
+                <button
+                  onClick={handleStartSyncApply}
+                  disabled={syncRun?.status === 'running'}
+                  className="inline-flex items-center gap-1.5 rounded bg-amber-500 px-2.5 py-1 text-xs font-semibold text-[#111215] hover:bg-amber-400 disabled:opacity-50"
+                >
+                  {syncRun?.status === 'running' ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <FolderSync className="h-3.5 w-3.5" />
+                  )}
+                  {syncRun?.status === 'running'
+                    ? `Extracting diff (${syncNode || 'running'})...`
+                    : 'Sync Changes into Neo4j'}
+                </button>
+              </div>
               <ul className="mt-1 list-disc pl-5 text-amber-100">
                 {drifts.map((d) => (
                   <li key={d.rel_path}>
@@ -266,6 +313,38 @@ export function SettingsPage({
                   </li>
                 ))}
               </ul>
+
+              {syncGate && (
+                <div className="mt-3 rounded-lg border border-[#c9a25e]/40 bg-[#16181e] p-3">
+                  <div className="text-xs font-semibold text-[#e5c17d]">
+                    Sync Preview — Approve Extracted Neo4j Updates
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {((syncGate.proposed_entities as Array<{ name: string; kind: string }>) || []).map((e) => (
+                      <span
+                        key={e.name}
+                        className="rounded-full border border-[#2d3240] bg-[#101217] px-2 py-0.5 text-[11px] text-[#eceae4]"
+                      >
+                        <span className="font-mono text-[10px] text-[#c9a25e]">{e.kind}</span> {e.name}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex justify-end gap-2">
+                    <button
+                      onClick={() => handleApproveSync(false)}
+                      className="rounded bg-[#262a34] px-2.5 py-1 text-xs text-white"
+                    >
+                      Decline
+                    </button>
+                    <button
+                      onClick={() => handleApproveSync(true)}
+                      className="inline-flex items-center gap-1 rounded bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-500"
+                    >
+                      <Check className="h-3.5 w-3.5" /> Approve &amp; Commit Sync
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </section>
@@ -291,13 +370,75 @@ export function SettingsPage({
                     <span className="ml-2 font-mono text-[11px] text-emerald-400">key: {p.api_key_masked}</span>
                   )}
                 </div>
-                <button
-                  onClick={() => handleTestProvider(p.id)}
-                  className="inline-flex items-center gap-1 rounded bg-[#232732] px-2.5 py-1 text-[11px] text-[#e5c17d] hover:bg-[#2d3240]"
-                >
-                  <RefreshCw className="h-3 w-3" /> Test &amp; Discover Models
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => {
+                      if (editingProvId === p.id) {
+                        setEditingProvId(null)
+                      } else {
+                        setEditingProvId(p.id)
+                        setEditProvUrl(p.base_url || '')
+                        setEditProvKey('')
+                        setEditProvEnabled(p.enabled)
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded bg-[#1d212c] px-2 py-1 text-[11px] text-[#c4c0b7] hover:bg-[#272c3a] hover:text-white"
+                  >
+                    <Pencil className="h-3 w-3" /> Edit
+                  </button>
+                  <button
+                    onClick={() => handleTestProvider(p.id)}
+                    className="inline-flex items-center gap-1 rounded bg-[#232732] px-2.5 py-1 text-[11px] text-[#e5c17d] hover:bg-[#2d3240]"
+                  >
+                    <RefreshCw className="h-3 w-3" /> Test &amp; Discover Models
+                  </button>
+                </div>
               </div>
+
+              {editingProvId === p.id && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[#222630] pt-2.5">
+                  <input
+                    value={editProvUrl}
+                    onChange={(e) => setEditProvUrl(e.target.value)}
+                    placeholder="Base URL (optional for Anthropic/Gemini/OpenAI)"
+                    className="flex-1 rounded border border-[#2b2f3b] bg-[#15171e] px-2.5 py-1 font-mono text-white"
+                  />
+                  <input
+                    type="password"
+                    value={editProvKey}
+                    onChange={(e) => setEditProvKey(e.target.value)}
+                    placeholder="New API key or env:VAR_NAME (blank keeps existing)"
+                    className="w-72 rounded border border-[#2b2f3b] bg-[#15171e] px-2.5 py-1 font-mono text-white"
+                  />
+                  <label className="flex items-center gap-1.5 text-[11px]">
+                    <input
+                      type="checkbox"
+                      checked={editProvEnabled}
+                      onChange={(e) => setEditProvEnabled(e.target.checked)}
+                      className="accent-[#c9a25e]"
+                    />
+                    Enabled
+                  </label>
+                  <button
+                    onClick={async () => {
+                      await api.upsertProvider({
+                        id: p.id,
+                        name: p.name,
+                        kind: p.kind,
+                        base_url: editProvUrl.trim() || null,
+                        api_key_ref: editProvKey.trim() || null,
+                        enabled: editProvEnabled,
+                      })
+                      setEditingProvId(null)
+                      api.listProviders().then(setProviders).catch(() => {})
+                    }}
+                    className="rounded bg-[#c9a25e] px-3 py-1 text-[11px] font-semibold text-[#111215]"
+                  >
+                    Save
+                  </button>
+                </div>
+              )}
+
               {discovered[p.id] && (
                 <div className={`mt-2 text-[11px] ${discovered[p.id].ok ? 'text-emerald-300' : 'text-rose-400'}`}>
                   {discovered[p.id].message}

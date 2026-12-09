@@ -48,6 +48,28 @@ class KnowledgeBaseRepository:
         self.manager = manager
         self.project_id = project_id
         self.database_name = manager.ensure_project_database(database_name)
+        self._vector_dims_ready: int | None = None
+
+    def ensure_vector_indexes(self, dimensions: int) -> None:
+        """Idempotently create Neo4j 5.x HNSW vector indexes once embedding dimensions are known."""
+        if dimensions <= 0 or self._vector_dims_ready == dimensions:
+            return
+        with self.manager.session(database=self.database_name) as sess:
+            for idx_name, label, prop in VECTOR_INDEX_SPECS:
+                try:
+                    sess.run(
+                        f"""
+                        CREATE VECTOR INDEX {idx_name} IF NOT EXISTS
+                        FOR (n:{label}) ON (n.{prop})
+                        OPTIONS {{indexConfig: {{
+                            `vector.dimensions`: {int(dimensions)},
+                            `vector.similarity_function`: 'cosine'
+                        }}}}
+                        """
+                    )
+                except Exception as exc:
+                    logger.warning("Skipping vector index %s: %s", idx_name, exc)
+        self._vector_dims_ready = dimensions
 
     def _run(self, cypher: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
         bound = dict(params or {})
@@ -83,21 +105,8 @@ class KnowledgeBaseRepository:
         with self.manager.session(database=self.database_name) as sess:
             for stmt in statements:
                 sess.run(stmt)
-            if embedding_dimensions and embedding_dimensions > 0:
-                for idx_name, label, prop in VECTOR_INDEX_SPECS:
-                    try:
-                        sess.run(
-                            f"""
-                            CREATE VECTOR INDEX {idx_name} IF NOT EXISTS
-                            FOR (n:{label}) ON (n.{prop})
-                            OPTIONS {{indexConfig: {{
-                                `vector.dimensions`: {int(embedding_dimensions)},
-                                `vector.similarity_function`: 'cosine'
-                            }}}}
-                            """
-                        )
-                    except Exception as exc:
-                        logger.warning("Skipping vector index %s: %s", idx_name, exc)
+        if embedding_dimensions and embedding_dimensions > 0:
+            self.ensure_vector_indexes(embedding_dimensions)
 
     def purge_project_data(self) -> None:
         """Delete all nodes belonging to this project_id (safe in both isolation modes)."""
@@ -232,6 +241,7 @@ class KnowledgeBaseRepository:
             },
         )
         if summary_embedding is not None:
+            self.ensure_vector_indexes(len(summary_embedding))
             self._run(
                 "MATCH (sc:Scene {project_id: $project_id, id: $id}) SET sc.summary_embedding = $vec",
                 {"id": scene.id, "vec": summary_embedding},
@@ -351,6 +361,7 @@ class KnowledgeBaseRepository:
             },
         )
         if embedding is not None:
+            self.ensure_vector_indexes(len(embedding))
             self._run(
                 f"MATCH (e:{label} {{project_id: $project_id, id: $id}}) SET e.embedding = $vec",
                 {"id": entity.id, "vec": embedding},
@@ -755,6 +766,7 @@ class KnowledgeBaseRepository:
             sample.model_dump(exclude={"project_id"}),
         )
         if embedding is not None:
+            self.ensure_vector_indexes(len(embedding))
             self._run(
                 "MATCH (ss:StyleSample {project_id: $project_id, id: $id}) SET ss.embedding = $vec",
                 {"id": sample.id, "vec": embedding},
@@ -921,6 +933,7 @@ class KnowledgeBaseRepository:
 
         # 2. Vector search (optional when embedding is supplied)
         if query_embedding is not None:
+            self.ensure_vector_indexes(len(query_embedding))
             for idx_name, _, _ in VECTOR_INDEX_SPECS:
                 try:
                     rows = self._run(

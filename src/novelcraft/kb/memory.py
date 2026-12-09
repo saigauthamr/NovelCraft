@@ -55,6 +55,16 @@ class InMemoryKnowledgeBase:
     def bootstrap_schema(self, embedding_dimensions: int | None = None) -> None:
         return None
 
+    def ensure_vector_indexes(self, dimensions: int) -> None:
+        return None
+
+    def purge_project_data(self) -> None:
+        self.chapters.clear()
+        self.scenes.clear()
+        self.entities.clear()
+        self.assertions.clear()
+        self.promises.clear()
+
     def upsert_story(self, title: str, slug: str, genre: str = "", settings_json: str = "{}") -> None:
         self.story = {"title": title, "slug": slug, "genre": genre, "settings_json": settings_json}
 

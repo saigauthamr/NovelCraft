@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { EditLearningModal } from '../components/EditLearningModal'
 import { GraphVisualizer } from '../components/GraphVisualizer'
 import { KBApprovalModal } from '../components/KBApprovalModal'
 
@@ -69,5 +70,31 @@ describe('GraphVisualizer', () => {
     )
     fireEvent.click(screen.getByText('Mara'))
     expect(onSelect).toHaveBeenCalledWith('e1')
+  })
+})
+
+describe('EditLearningModal', () => {
+  it('submits approved rules, rejected rules, and starred style exemplars', () => {
+    const onSubmit = vi.fn()
+    render(
+      <EditLearningModal
+        diffSummary={{ changed: true, total_word_delta: -12, similarity_ratio: 0.85 }}
+        proposedRules={[
+          { rule_text: 'Cut filter verbs.', category: 'prose' },
+          { rule_text: 'Use longer paragraphs.', category: 'cadence' },
+        ]}
+        standoutExcerpts={[{ title: 'Harbor Line', excerpt: 'Salt crusted the cleats.' }]}
+        onSubmit={onSubmit}
+        onClose={() => {}}
+      />,
+    )
+    const declineButtons = screen.getAllByRole('button', { name: 'Decline' })
+    fireEvent.click(declineButtons[1])
+    fireEvent.click(screen.getByRole('button', { name: /Save Style Lessons/i }))
+    expect(onSubmit).toHaveBeenCalledWith({
+      approved_rules: ['Cut filter verbs.'],
+      rejected_rules: ['Use longer paragraphs.'],
+      starred_excerpts: [{ title: 'Harbor Line', excerpt: 'Salt crusted the cleats.' }],
+    })
   })
 })

@@ -67,6 +67,7 @@ class ScenePipelineState(TypedDict, total=False):
     was_previously_accepted: bool
 
     context_manifest: dict[str, Any]
+    query_embedding: list[float] | None
     scene_brief: dict[str, Any] | None
     draft_text: str
     deterministic_report: dict[str, Any]
@@ -115,17 +116,22 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
         was_accepted = bool(existing and existing.status == "accepted")
         scene = _make_scene(state)
         ownership = _ownership(state)
+        query_seed = f"{state.get('scene_title', '')}\n{state.get('rough_draft', '')}".strip()
+        q_vecs = await runtime.router.aembed_texts([query_seed], project_id=runtime.project_id) if query_seed else None
+        query_embedding = q_vecs[0] if q_vecs else None
         packed = runtime.packer.pack_for_scene(
             scene=scene,
             rough_draft=state.get("rough_draft", ""),
             stage="story-draft",
             craft_language=ownership.craft_language,
+            query_embedding=query_embedding,
         )
         runtime.emit({"type": "node.end", "node": "assemble_context", "manifest": packed.manifest})
         return {
             "ownership": ownership.model_dump(),
             "was_previously_accepted": was_accepted,
             "context_manifest": packed.manifest,
+            "query_embedding": query_embedding,
             "revision_count": state.get("revision_count", 0),
         }
 
@@ -142,6 +148,7 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
             rough_draft=state.get("rough_draft", ""),
             stage="story-draft",
             craft_language=ownership.craft_language,
+            query_embedding=state.get("query_embedding"),
             task_instruction=(
                 "Create a concise SceneBrief for how this scene will be lived from inside POV: "
                 "pov_character, want, dread, blind_spot, sensory_focus, word_budget, promises_touched, mood_tags."
@@ -176,6 +183,7 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
             stage="story-draft",
             scene_brief=brief,
             craft_language=ownership.craft_language,
+            query_embedding=state.get("query_embedding"),
             task_instruction=(
                 "Write the full scene prose from inside the viewpoint character (target ~600–1200 words unless "
                 "the beats or Scene Brief specify otherwise). "
@@ -184,17 +192,38 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
             ),
             manifest_sink=manifest_sink,
         )
-        resp = await runtime.router.ainvoke(
-            "drafter",
-            builder,
-            project_id=runtime.project_id,
-            node_name="draft_scene",
-            run_id=state.get("run_id"),
-            on_event=runtime.emit,
-        )
-        runtime.emit({"type": "token", "node": "draft_scene", "text": resp.content})
-        runtime.emit({"type": "node.end", "node": "draft_scene", "model": f"{resp.provider_id}/{resp.model_id}"})
-        updates: dict[str, Any] = {"draft_text": resp.content.strip()}
+        chunks: list[str] = []
+        streamed = False
+        try:
+            async for piece in runtime.router.astream(
+                "drafter",
+                builder,
+                project_id=runtime.project_id,
+                node_name="draft_scene",
+                run_id=state.get("run_id"),
+                on_event=runtime.emit,
+            ):
+                streamed = True
+                chunks.append(piece)
+                runtime.emit({"type": "token", "node": "draft_scene", "text": piece})
+            content = "".join(chunks)
+            model_label = "streamed"
+        except Exception:
+            if streamed:
+                raise
+            resp = await runtime.router.ainvoke(
+                "drafter",
+                builder,
+                project_id=runtime.project_id,
+                node_name="draft_scene",
+                run_id=state.get("run_id"),
+                on_event=runtime.emit,
+            )
+            content = resp.content
+            model_label = f"{resp.provider_id}/{resp.model_id}"
+            runtime.emit({"type": "token", "node": "draft_scene", "text": content})
+        runtime.emit({"type": "node.end", "node": "draft_scene", "model": model_label})
+        updates: dict[str, Any] = {"draft_text": content.strip()}
         if manifest_sink:
             updates["context_manifest"] = manifest_sink[0]
         return updates
@@ -237,6 +266,7 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
             rough_draft=state.get("rough_draft", ""),
             stage="story-check",
             craft_language=ownership.craft_language,
+            query_embedding=state.get("query_embedding"),
             task_instruction=instruction,
         )
         critique, _ = await runtime.router.ainvoke_structured(
@@ -288,20 +318,40 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
             rough_draft=state.get("rough_draft", ""),
             stage="story-revise",
             craft_language=ownership.craft_language,
+            query_embedding=state.get("query_embedding"),
             task_instruction=instruction,
         )
-        resp = await runtime.router.ainvoke(
-            "reviser",
-            builder,
-            project_id=runtime.project_id,
-            node_name="auto_revise",
-            run_id=state.get("run_id"),
-            on_event=runtime.emit,
-        )
-        runtime.emit({"type": "token", "node": "auto_revise", "text": resp.content})
+        rev_chunks: list[str] = []
+        rev_streamed = False
+        try:
+            async for piece in runtime.router.astream(
+                "reviser",
+                builder,
+                project_id=runtime.project_id,
+                node_name="auto_revise",
+                run_id=state.get("run_id"),
+                on_event=runtime.emit,
+            ):
+                rev_streamed = True
+                rev_chunks.append(piece)
+                runtime.emit({"type": "token", "node": "auto_revise", "text": piece})
+            revised_content = "".join(rev_chunks)
+        except Exception:
+            if rev_streamed:
+                raise
+            resp = await runtime.router.ainvoke(
+                "reviser",
+                builder,
+                project_id=runtime.project_id,
+                node_name="auto_revise",
+                run_id=state.get("run_id"),
+                on_event=runtime.emit,
+            )
+            revised_content = resp.content
+            runtime.emit({"type": "token", "node": "auto_revise", "text": revised_content})
         runtime.emit({"type": "node.end", "node": "auto_revise"})
         return {
-            "draft_text": resp.content.strip(),
+            "draft_text": revised_content.strip(),
             "revision_count": state.get("revision_count", 0) + 1,
             "revision_notes": None,
         }
@@ -537,7 +587,11 @@ def build_scene_pipeline_graph(runtime: GraphRuntime) -> Any:
                     summary=c["summary"],
                     source_scene_ids=[state["scene_id"]],
                 )
-                runtime.kb.upsert_entity(ent)
+                ent_vecs = await runtime.router.aembed_texts(
+                    [f"{ent.name}: {ent.summary}"],
+                    project_id=runtime.project_id,
+                )
+                runtime.kb.upsert_entity(ent, embedding=ent_vecs[0] if ent_vecs else None)
                 featured_entity_ids.append(ent_id)
                 affected_entity_ids.append(ent_id)
                 committed_facts += 1

@@ -574,6 +574,14 @@ class OperationalStore:
             )
             return cur.rowcount > 0
 
+    def list_delivered_scene_ids(self, project_id: str) -> list[str]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT scene_id FROM delivered_snapshots WHERE project_id = ? ORDER BY created_at DESC",
+                (project_id,),
+            ).fetchall()
+            return [r["scene_id"] for r in rows]
+
     # ------------------------------------------------------------------ Sync Hashes
     def set_sync_hash(self, project_id: str, rel_path: str, sha256: str) -> None:
         with self._connect() as conn:

@@ -3,17 +3,26 @@ import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   FilePlus2,
   Flame,
   Loader2,
   Play,
   RefreshCw,
   Save,
+  ShieldCheck,
   Sparkles,
   Square,
+  User,
   Wand2,
 } from 'lucide-react'
 import { api } from '../api/client'
+import {
+  EditLearningModal,
+  type ProposedRuleItem,
+  type StandoutExcerpt,
+} from '../components/EditLearningModal'
 import { KBApprovalModal, type CandidateFactItem, type RetractionItem } from '../components/KBApprovalModal'
 import { useRunStream } from '../hooks/useRunStream'
 import type { Chapter, EntityRecord, PromiseRecord, Scene, StateAssertion, StoryNextReport, VoiceProfile } from '../types'
@@ -42,8 +51,10 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
   const [newChTitle, setNewChTitle] = useState('')
   const [newScTitle, setNewScTitle] = useState('')
   const [activeRunId, setActiveRunId] = useState<string | null>(null)
+  const [showCritiqueDrawer, setShowCritiqueDrawer] = useState(false)
+  const [overriddenChecks, setOverriddenChecks] = useState<Record<string, boolean>>({})
 
-  const { run, activeNode, fallbacks, refreshRun } = useRunStream(activeRunId)
+  const { run, activeNode, fallbacks, streamedText, refreshRun } = useRunStream(activeRunId)
 
   const activeScene = useMemo(
     () => scenes.find((s) => s.id === activeSceneId) ?? null,
@@ -83,6 +94,13 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
     api.kbContinuity(projectId, Math.max(0, activeScene.global_seq - 1)).then(setAssertions).catch(() => {})
   }, [activeScene?.id])
 
+  // Live token streaming into the serif editor while drafting/revising
+  useEffect(() => {
+    if (streamedText && (activeNode === 'draft_scene' || activeNode === 'auto_revise')) {
+      setProse(streamedText)
+    }
+  }, [streamedText, activeNode])
+
   // Sync drafted prose into editor when human_review interrupt arrives
   useEffect(() => {
     if (run?.status === 'interrupted' && run.interrupt?.gate === 'human_review') {
@@ -91,7 +109,11 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
     }
     if (run?.status === 'completed') {
       reloadAll().catch(() => {})
-      setStatusMsg('Scene committed to Neo4j & Markdown.')
+      setStatusMsg(
+        run.graph_name === 'edit_learning'
+          ? 'Style lessons saved to Voice Profile.'
+          : 'Scene committed to Neo4j & Markdown.',
+      )
     }
   }, [run?.status, run?.interrupt?.gate])
 
@@ -199,6 +221,21 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
     run?.status === 'interrupted' && run.interrupt?.gate === 'kb_approval' ? run.interrupt : null
   const adoptGate =
     run?.status === 'interrupted' && run.interrupt?.gate === 'adopt_sync_approval' ? run.interrupt : null
+  const editLearningGate =
+    run?.status === 'interrupted' && run.interrupt?.gate === 'edit_learning_approval' ? run.interrupt : null
+
+  const characters = useMemo(() => entities.filter((e) => e.kind === 'Character'), [entities])
+
+  const handleMarkOverride = async (checkId: string) => {
+    if (!activeScene) return
+    await api.createOverride(projectId, {
+      check_id: checkId,
+      scope: 'scene',
+      target_id: activeScene.id,
+      reason: 'Marked deliberate during scene review',
+    })
+    setOverriddenChecks((prev) => ({ ...prev, [checkId]: true }))
+  }
 
   return (
     <div className="grid h-full grid-cols-[260px_1fr_290px] divide-x divide-[#222630] overflow-hidden">
@@ -378,6 +415,28 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
                       Continuity Check Needed
                     </span>
                   )}
+                  <label className="inline-flex items-center gap-1 rounded border border-[#2a2e3a] bg-[#101217] px-2 py-0.5 text-[11px] text-[#b8becb]">
+                    <User className="h-3 w-3 text-[#c9a25e]" />
+                    <select
+                      aria-label="POV character"
+                      value={activeScene.pov_character_id || ''}
+                      onChange={async (e) => {
+                        const val = e.target.value || null
+                        await api.updateScene(projectId, activeScene.id, { pov_character_id: val })
+                        await reloadAll()
+                      }}
+                      className="bg-transparent text-[11px] text-[#eceae4] focus:outline-none"
+                    >
+                      <option value="" className="bg-[#16181e]">
+                        POV: Unset
+                      </option>
+                      {characters.map((c) => (
+                        <option key={c.id} value={c.id} className="bg-[#16181e]">
+                          POV: {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
                 {statusMsg && <p className="mt-0.5 text-[11px] text-emerald-400">{statusMsg}</p>}
               </div>
@@ -452,17 +511,31 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
               </div>
             )}
 
-            {/* Human Review Gate Banner */}
+            {/* Human Review Gate Banner + Expandable Critique & Habit Counter Drawer */}
             {reviewGate && (
               <div className="border-b border-[#c9a25e]/40 bg-[#1a1814] px-5 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-semibold text-[#e5c17d]">
-                      Human Review Gate — Edit prose below, request revision, or Accept to extract Canon
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#e5c17d]">
+                      <span>Human Review Gate — Edit prose below, request revision, or Accept to extract Canon</span>
+                      <button
+                        onClick={() => setShowCritiqueDrawer((v) => !v)}
+                        className="inline-flex items-center gap-1 rounded bg-[#2a261d] px-2 py-0.5 text-[11px] font-medium text-[#f0d295] hover:bg-[#3a3324]"
+                      >
+                        {showCritiqueDrawer ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                        Critique &amp; Habits ({((reviewGate.critique_findings as unknown[]) || []).length})
+                      </button>
                     </div>
                     <div className="mt-0.5 text-[11px] text-[#b4afa2]">
-                      Findings: {((reviewGate.critique_findings as unknown[]) || []).length} · Alive elements preserved:{' '}
-                      {((reviewGate.alive_elements as string[]) || []).join(', ') || 'none listed'}
+                      Habit density:{' '}
+                      <span className="font-mono text-[#e5c17d]">
+                        {String(
+                          ((reviewGate.deterministic_report as Record<string, unknown>) || {}).density_per_1k ?? 0,
+                        )}
+                        /1k
+                      </span>{' '}
+                      · Alive elements preserved:{' '}
+                      {((reviewGate.alive_elements as string[]) || []).slice(0, 3).join(' · ') || 'none listed'}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -492,6 +565,75 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
                     </button>
                   </div>
                 </div>
+
+                {showCritiqueDrawer && (
+                  <div className="mt-3 max-h-60 space-y-2.5 overflow-y-auto rounded-lg border border-[#332e22] bg-[#13141a] p-3 text-xs">
+                    {Boolean((reviewGate.deterministic_report as Record<string, unknown>)?.habit_counts) && (
+                      <div className="flex flex-wrap gap-1.5 border-b border-[#252934] pb-2">
+                        {Object.entries(
+                          ((reviewGate.deterministic_report as Record<string, unknown>).habit_counts as Record<
+                            string,
+                            number
+                          >) || {},
+                        ).map(([cat, count]) => (
+                          <span
+                            key={cat}
+                            className="rounded bg-[#1e222d] px-2 py-0.5 font-mono text-[10px] text-[#c7c2b8]"
+                          >
+                            {cat}: <strong className="text-[#e5c17d]">{count}</strong>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {(
+                      (reviewGate.critique_findings as Array<{
+                        id?: string
+                        check_id?: string | null
+                        category?: string
+                        severity?: string
+                        line_number?: number | null
+                        message: string
+                        suggestion?: string
+                      }>) || []
+                    ).map((f, idx) => (
+                      <div
+                        key={f.id || idx}
+                        className="flex items-start justify-between gap-3 rounded border border-[#242833] bg-[#171922] p-2.5"
+                      >
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] uppercase ${
+                                f.severity === 'critical' || f.severity === 'major'
+                                  ? 'bg-amber-500/20 text-amber-300'
+                                  : 'bg-slate-700/60 text-slate-200'
+                              }`}
+                            >
+                              {f.severity || 'note'}
+                            </span>
+                            {f.check_id && <span className="font-mono text-[10px] text-[#c9a25e]">{f.check_id}</span>}
+                            {f.line_number && (
+                              <span className="font-mono text-[10px] text-[#7c8394]">L{f.line_number}</span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[#eceae4]">{f.message}</p>
+                          {f.suggestion && <p className="mt-0.5 text-[11px] text-[#9ca3af]">{f.suggestion}</p>}
+                        </div>
+                        {f.check_id && (
+                          <button
+                            onClick={() => handleMarkOverride(f.check_id!)}
+                            disabled={Boolean(overriddenChecks[f.check_id])}
+                            className="inline-flex shrink-0 items-center gap-1 rounded bg-[#232732] px-2 py-1 text-[10px] text-[#c9a25e] hover:bg-[#2d3240] disabled:opacity-50"
+                          >
+                            <ShieldCheck className="h-3 w-3" />
+                            {overriddenChecks[f.check_id] ? 'Overridden' : 'Deliberate Override'}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -615,6 +757,19 @@ export function WritingStudio({ projectId, onNavigateLab }: WritingStudioProps) 
           candidateFacts={(kbGate.candidate_facts as CandidateFactItem[]) || []}
           retractionCandidates={(kbGate.retraction_candidates as RetractionItem[]) || []}
           proposedVoiceRules={(kbGate.proposed_voice_rules as string[]) || []}
+          onSubmit={async (payload) => {
+            await api.resumeRun(activeRunId, payload)
+            await refreshRun()
+          }}
+          onClose={() => setActiveRunId(null)}
+        />
+      )}
+      {/* Edit-Learning Approval Modal */}
+      {editLearningGate && activeRunId && (
+        <EditLearningModal
+          diffSummary={(editLearningGate.diff_summary as Record<string, unknown>) || {}}
+          proposedRules={(editLearningGate.proposed_rules as ProposedRuleItem[]) || []}
+          standoutExcerpts={(editLearningGate.standout_excerpts as StandoutExcerpt[]) || []}
           onSubmit={async (payload) => {
             await api.resumeRun(activeRunId, payload)
             await refreshRun()

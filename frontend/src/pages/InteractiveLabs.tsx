@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, Loader2, Send, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
 import { useRunStream } from '../hooks/useRunStream'
@@ -18,8 +18,26 @@ export function InteractiveLabs({ projectId, initialLab }: { projectId: string; 
   const [input, setInput] = useState('')
   const [runId, setRunId] = useState<string | null>(null)
   const [selectedDemo, setSelectedDemo] = useState(0)
+  const appendedRunRef = useRef<string | null>(null)
 
   const { run, activeNode, refreshRun } = useRunStream(runId)
+
+  const proposal =
+    run?.status === 'interrupted' && run.interrupt?.gate === 'lab_approval'
+      ? (run.interrupt.proposal as Record<string, unknown>)
+      : run?.status === 'completed'
+        ? (run.output?.proposal as Record<string, unknown> | undefined)
+        : undefined
+
+  // Persist assistant reply into multi-turn conversation history once per run
+  useEffect(() => {
+    if (!run || !proposal?.reply) return
+    if (appendedRunRef.current === run.run_id) return
+    if (run.status === 'interrupted' || run.status === 'completed') {
+      appendedRunRef.current = run.run_id
+      setMessages((prev) => [...prev, { role: 'assistant', content: String(proposal.reply) }])
+    }
+  }, [run?.run_id, run?.status, proposal?.reply])
 
   const handleSend = async () => {
     if (!input.trim()) return
@@ -32,13 +50,6 @@ export function InteractiveLabs({ projectId, initialLab }: { projectId: string; 
     })
     setRunId(started.run_id)
   }
-
-  const proposal =
-    run?.status === 'interrupted' && run.interrupt?.gate === 'lab_approval'
-      ? (run.interrupt.proposal as Record<string, unknown>)
-      : run?.status === 'completed'
-        ? (run.output?.proposal as Record<string, unknown> | undefined)
-        : undefined
 
   const handleDecision = async (approved: boolean) => {
     if (!runId) return
@@ -87,17 +98,12 @@ export function InteractiveLabs({ projectId, initialLab }: { projectId: string; 
                 className={`rounded-lg p-3 text-sm ${
                   m.role === 'user'
                     ? 'ml-8 bg-[#222634] text-[#f3efe6]'
-                    : 'mr-8 border border-[#2a2e3a] bg-[#111217] text-[#dfdbd2]'
+                    : 'mr-8 border border-[#c9a25e]/30 bg-[#1a1915] text-[#f3efe6]'
                 }`}
               >
                 {m.content}
               </div>
             ))}
-            {Boolean(proposal?.reply) && (
-              <div className="mr-8 rounded-lg border border-[#c9a25e]/30 bg-[#1a1915] p-3 text-sm text-[#f3efe6]">
-                {String(proposal?.reply)}
-              </div>
-            )}
             {activeNode && (
               <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#e5c17d]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" /> Running {activeNode}...

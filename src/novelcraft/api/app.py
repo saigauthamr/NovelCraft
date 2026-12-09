@@ -377,8 +377,14 @@ def create_app(
         )
 
     @app.delete("/api/projects/{project_id}")
-    def delete_project(project_id: str) -> dict[str, bool]:
-        container.get_project_or_404(project_id)
+    def delete_project(project_id: str, purge_kb: bool = Query(default=False)) -> dict[str, bool]:
+        proj = container.get_project_or_404(project_id)
+        if purge_kb:
+            kb = container.get_kb(proj)
+            if hasattr(kb, "purge_project_data"):
+                kb.purge_project_data()
+            if kb_factory is None and container.neo4j_manager.verify_connectivity():
+                container.neo4j_manager.drop_project_database(proj["neo4j_database"])
         container._kb_cache.pop(project_id, None)
         return {"deleted": container.store.delete_project(project_id)}
 
@@ -402,6 +408,7 @@ def create_app(
             md_store=container.get_md_store(proj),
             kb=container.get_kb(proj),
             recorded_hashes=container.store.get_sync_hashes(project_id),
+            delivered_scene_ids=container.store.list_delivered_scene_ids(project_id),
         )
 
     @app.post("/api/projects/{project_id}/sync/scan")

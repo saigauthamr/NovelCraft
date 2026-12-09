@@ -13,6 +13,7 @@ export function StoryBiblePage({ projectId }: { projectId: string }) {
   const [edges, setEdges] = useState<Array<{ source: string; target: string; type: string; summary: string }>>([])
   const [assertions, setAssertions] = useState<StateAssertion[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [kindFilter, setKindFilter] = useState<string>('All')
   const [rejected, setRejected] = useState<Array<{ id: string; fact_summary: string; reason: string }>>([])
   const [overrides, setOverrides] = useState<Array<{ id: string; check_id: string; scope: string; reason: string }>>([])
 
@@ -58,7 +59,10 @@ export function StoryBiblePage({ projectId }: { projectId: string }) {
     loadGraph(asOfSeq)
   }
 
-  const selectedNode = nodes.find((n) => n.id === selectedId)
+  const filteredNodes = kindFilter === 'All' ? nodes : nodes.filter((n) => n.kind === kindFilter)
+  const visibleIds = new Set(filteredNodes.map((n) => n.id))
+  const filteredEdges = edges.filter((e) => visibleIds.has(e.source) && visibleIds.has(e.target))
+  const selectedNode = filteredNodes.find((n) => n.id === selectedId) || nodes.find((n) => n.id === selectedId)
   const selectedAssertions = selectedId ? assertions.filter((a) => a.subject_id === selectedId) : assertions
 
   return (
@@ -129,9 +133,29 @@ export function StoryBiblePage({ projectId }: { projectId: string }) {
         </button>
       </div>
 
+      {/* Kind Filter Chips */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {(['All', ...ENTITY_KINDS] as const).map((k) => (
+          <button
+            key={k}
+            onClick={() => setKindFilter(k)}
+            className={`rounded-md px-2.5 py-1 text-xs transition ${
+              kindFilter === k ? 'bg-[#c9a25e] font-semibold text-[#111215]' : 'bg-[#1a1d26] text-[#a8afbe] hover:text-white'
+            }`}
+          >
+            {k} ({k === 'All' ? nodes.length : nodes.filter((n) => n.kind === k).length})
+          </button>
+        ))}
+      </div>
+
       {/* Interactive Graph + Detail Pane */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
-        <GraphVisualizer nodes={nodes} edges={edges} selectedId={selectedId} onSelect={setSelectedId} />
+        <GraphVisualizer
+          nodes={filteredNodes}
+          edges={filteredEdges}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+        />
 
         <div className="flex flex-col gap-3 rounded-xl border border-[#242833] bg-[#15171e] p-4">
           {selectedNode ? (

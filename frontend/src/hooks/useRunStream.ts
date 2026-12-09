@@ -21,6 +21,7 @@ export function useRunStream(runId: string | null) {
   const [events, setEvents] = useState<StreamEvent[]>([])
   const [activeNode, setActiveNode] = useState<string | null>(null)
   const [fallbacks, setFallbacks] = useState<StreamEvent[]>([])
+  const [streamedText, setStreamedText] = useState<string>('')
 
   useEffect(() => {
     if (!runId) {
@@ -28,6 +29,7 @@ export function useRunStream(runId: string | null) {
       setEvents([])
       setActiveNode(null)
       setFallbacks([])
+      setStreamedText('')
       return
     }
 
@@ -42,7 +44,15 @@ export function useRunStream(runId: string | null) {
       try {
         const data = JSON.parse(ev.data) as StreamEvent
         setEvents((prev) => [...prev, data])
-        if (data.type === 'node.start' && data.node) setActiveNode(data.node)
+        if (data.type === 'node.start' && data.node) {
+          setActiveNode(data.node)
+          if (data.node === 'draft_scene' || data.node === 'auto_revise') {
+            setStreamedText('')
+          }
+        }
+        if (data.type === 'token' && typeof data.text === 'string') {
+          setStreamedText((prev) => prev + data.text)
+        }
         if (data.type === 'model.fallback') setFallbacks((prev) => [...prev, data])
         if (
           data.type === 'interrupt.required' ||
@@ -88,5 +98,5 @@ export function useRunStream(runId: string | null) {
     setRun(r)
   }
 
-  return { run, events, activeNode, fallbacks, refreshRun }
+  return { run, events, activeNode, fallbacks, streamedText, refreshRun }
 }
