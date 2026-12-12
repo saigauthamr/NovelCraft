@@ -57,7 +57,7 @@ docker compose --profile langfuse up -d
 
 Langfuse UI runs at **http://localhost:3000**; configure your keys in `.env` or the NovelCraft **Settings** tab (or point `LANGFUSE_BASE_URL` at an existing Langfuse server or Langfuse Cloud).
 
-### Option 2: Native Local Development
+### Option 2: Native Local Development & CLI
 
 ```bash
 docker compose up -d dozerdb
@@ -67,6 +67,43 @@ uv run novelcraft serve --reload
 # In a second terminal (frontend hot reload on http://localhost:5173):
 cd frontend && npm install && npm run dev
 ```
+
+#### CLI Commands (`novelcraft`)
+
+Every command supports `--json` for scripting and automation:
+
+```bash
+uv run novelcraft doctor                              # Check DozerDB, Craft Registry, providers & Langfuse
+uv run novelcraft project list                        # List projects (also: create, attach, adopt, next, sync-scan, delete)
+uv run novelcraft scene list <project>                # List scenes (also: create, draft, resume, assemble)
+uv run novelcraft kb search <project> "harbor fog"    # Hybrid HNSW Vector + Lucene Full-Text GraphRAG search
+uv run novelcraft kb continuity <project> -s 5        # Point-in-time StateAssertions as of Scene 5
+uv run novelcraft check path/to/scene.md              # Instant zero-LLM prose habit & vocab check
+uv run novelcraft provider test gemini                # Test provider & discover live models
+```
+
+### Option 3: MCP Server (Claude Code, Antigravity, Codex, Cursor)
+
+Run NovelCraft as a Model Context Protocol (MCP) server over `stdio` (or `--transport streamable-http --port 8001`):
+
+```bash
+uv run novelcraft mcp
+```
+
+Example MCP client configuration (`~/.claude.json`, `.mcp.json`, or Antigravity/Cursor MCP settings):
+
+```json
+{
+  "mcpServers": {
+    "novelcraft": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/NovelCraft", "novelcraft", "mcp"]
+    }
+  }
+}
+```
+
+Exposes 19 tools (`novelcraft_health`, `novelcraft_story_next`, `novelcraft_kb_search`, `novelcraft_kb_continuity`, `novelcraft_kb_entities`, `novelcraft_kb_upsert_entity`, `novelcraft_kb_promises`, `novelcraft_kb_voice`, `novelcraft_check_prose`, `novelcraft_pack_context`, `novelcraft_start_workflow`, `novelcraft_get_run`, `novelcraft_resume_run`, `novelcraft_sync_scan`, and project/scene helpers) plus 4 live JSON resources (`novelcraft://projects`, `novelcraft://project/{project}/voice|promises|story-next`).
 
 ### Running Tests
 
