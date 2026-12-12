@@ -23,12 +23,14 @@ app = typer.Typer(name="novelcraft", help="NovelCraft novel-writing assistant CL
 project_app = typer.Typer(help="Manage NovelCraft story projects.")
 scene_app = typer.Typer(help="Create, draft, review, resume, and assemble scenes & chapters.")
 kb_app = typer.Typer(help="Query Neo4j/DozerDB Story Bible, continuity, Hybrid GraphRAG, promises, and voice.")
-provider_app = typer.Typer(help="Inspect and test LLM/embedding providers and Model Slot chains.")
+provider_app = typer.Typer(help="Configure and test LLM/embedding providers, API keys, and Model Slot chains.")
+key_app = typer.Typer(help="Manage provider and Langfuse API keys securely (stored locally, never in story folders).")
 
 app.add_typer(project_app, name="project")
 app.add_typer(scene_app, name="scene")
 app.add_typer(kb_app, name="kb")
 app.add_typer(provider_app, name="provider")
+app.add_typer(key_app, name="key")
 
 # Optional service factory hook for deterministic CLI testing
 _SERVICE_FACTORY: Any = None
@@ -688,13 +690,206 @@ def kb_voice(
         svc.close()
 
 
+# ------------------------------------------------------------------ Secret Input & Status Helpers
+def _format_key_status(status: str) -> str:
+    colors = {
+        "active_env": "green",
+        "active_stored": "green",
+        "active": "green",
+        "not_required": "cyan",
+        "missing_env": "yellow",
+        "disabled": "dim",
+        "unset": "red",
+    }
+    labels = {
+        "active_env": "active (env)",
+        "active_stored": "active (stored)",
+        "active": "active",
+        "not_required": "local (no key)",
+        "missing_env": "missing env var",
+        "disabled": "disabled",
+        "unset": "not set",
+    }
+    color = colors.get(status, "white")
+    label = labels.get(status, status)
+    return f"[{color}]{label}[/{color}]"
+
+
+def _resolve_secret_input(
+    *,
+    value: str | None,
+    env_var: str | None,
+    from_stdin: bool,
+    prompt_label: str,
+    allow_empty: bool = False,
+) -> str | None:
+    provided = sum(bool(x) for x in (value is not None, env_var is not None, from_stdin))
+    if provided > 1:
+        _fail("Specify only one of --value/--api-key, --env-var, or --stdin.")
+    if env_var is not None:
+        cleaned = env_var.strip()
+        if cleaned.startswith("env:"):
+            cleaned = cleaned[4:].strip()
+        if not cleaned:
+            _fail("Environment variable name cannot be empty.")
+        return f"env:{cleaned}"
+    if from_stdin:
+        secret = sys.stdin.read().strip()
+        if not secret:
+            _fail("No API key received on stdin.")
+        return secret
+    if value is not None:
+        secret = value.strip()
+        if not secret:
+            _fail("API key value cannot be empty.")
+        return secret
+    if allow_empty:
+        return None
+    secret = typer.prompt(prompt_label, hide_input=True).strip()
+    if not secret:
+        _fail("API key value cannot be empty.")
+    return secret
+
+
+# ------------------------------------------------------------------ API Key commands
+@key_app.command("list")
+def key_list(as_json: bool = typer.Option(False, "--json")) -> None:
+    """List API key status for all LLM providers and Langfuse (raw keys are never printed)."""
+    svc = _get_service()
+    try:
+        rows = svc.list_key_statuses()
+        if as_json:
+            _print_json(rows)
+            return
+        table = Table(title="NovelCraft API Keys")
+        table.add_column("Target", style="cyan")
+        table.add_column("Category")
+        table.add_column("Source")
+        table.add_column("Masked Key")
+        table.add_column("Status")
+        for r in rows:
+            table.add_row(
+                r["target"],
+                r["category"],
+                r["source"],
+                r.get("masked") or "—",
+                _format_key_status(r["status"]),
+            )
+        console.print(table)
+    finally:
+        svc.close()
+
+
+@key_app.command("set")
+def key_set(
+    target: Annotated[str, typer.Argument(help="Provider ID (e.g. gemini, openrouter, openai, anthropic) or 'langfuse'.")],
+    env_var: str | None = typer.Option(None, "--env-var", "-e", help="Reference an environment variable (e.g. GOOGLE_API_KEY) instead of storing a raw key."),
+    from_stdin: bool = typer.Option(False, "--stdin", help="Read the API key from stdin (avoids shell history)."),
+    value: str | None = typer.Option(None, "--value", "-v", help="Raw API key value (for scripting; prefer interactive prompt, --stdin, or --env-var)."),
+    public_key: str | None = typer.Option(None, "--public-key", help="Langfuse only: public key (pk-lf-...)."),
+    base_url: str | None = typer.Option(None, "--base-url", help="Langfuse only: base URL (e.g. http://localhost:3000)."),
+    enable: bool | None = typer.Option(None, "--enable/--disable", help="Langfuse only: enable or disable tracing."),
+    test: bool = typer.Option(False, "--test", "-t", help="Test provider connectivity immediately after saving."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Set or bind an API key for a provider or Langfuse (prompts securely with hidden input by default)."""
+    svc = _get_service()
+    try:
+        if target.lower() == "langfuse":
+            has_secret_flag = any(x for x in (value is not None, env_var is not None, from_stdin))
+            has_other_flag = any(x is not None for x in (public_key, base_url, enable))
+            secret_ref = _resolve_secret_input(
+                value=value,
+                env_var=env_var,
+                from_stdin=from_stdin,
+                prompt_label="Langfuse secret key (sk-lf-...)",
+                allow_empty=has_other_flag and not has_secret_flag,
+            )
+            eff_enable = enable if enable is not None else (True if (secret_ref or public_key or base_url) else None)
+            res = svc.configure_langfuse(
+                secret_key_ref=secret_ref,
+                public_key=public_key,
+                base_url=base_url,
+                enabled=eff_enable,
+            )
+            if as_json:
+                _print_json(res)
+                return
+            console.print(
+                f"[green]Updated Langfuse credentials[/green] · "
+                f"enabled={res['enabled']} · configured={res['configured']} · "
+                f"secret={res.get('secret_key_masked') or '—'}"
+            )
+            return
+
+        secret_ref = _resolve_secret_input(
+            value=value,
+            env_var=env_var,
+            from_stdin=from_stdin,
+            prompt_label=f"API key for '{target}'",
+        )
+        assert secret_ref is not None
+        updated = svc.set_provider_key(target, secret_ref)
+        test_res = asyncio.run(svc.test_provider(target)) if test else None
+        payload = {**updated, "test": test_res} if test_res is not None else updated
+        if as_json:
+            _print_json(payload)
+            return
+        console.print(
+            f"[green]Saved API key for '{target}'[/green] · "
+            f"key={updated.get('api_key_masked') or '—'} · "
+            f"status={_format_key_status(updated['key_status'])}"
+        )
+        if test_res is not None:
+            color = "green" if test_res["ok"] else "red"
+            console.print(f"[{color}]Test: {test_res['message']}[/{color}]")
+    except (LookupError, ValueError) as exc:
+        _fail(str(exc))
+    finally:
+        svc.close()
+
+
+@key_app.command("unset")
+def key_unset(
+    target: Annotated[str, typer.Argument(help="Provider ID or 'langfuse'.")],
+    use_env: bool = typer.Option(False, "--use-env", help="Reset a built-in target back to its default env:VAR reference instead of clearing."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Remove a stored API key (or revert to default env:VAR binding with --use-env)."""
+    svc = _get_service()
+    try:
+        if target.lower() == "langfuse":
+            res = svc.clear_langfuse_keys(reset_to_env=use_env)
+            if as_json:
+                _print_json(res)
+                return
+            action = "Reset Langfuse keys to env defaults" if use_env else "Cleared Langfuse keys"
+            console.print(f"[green]{action}[/green] (configured={res['configured']})")
+            return
+
+        updated = svc.unset_provider_key(target, reset_to_env=use_env)
+        if as_json:
+            _print_json(updated)
+            return
+        action = f"Reset '{target}' to default env binding" if use_env else f"Cleared API key for '{target}'"
+        console.print(
+            f"[green]{action}[/green] · "
+            f"key={updated.get('api_key_masked') or '—'} · "
+            f"status={_format_key_status(updated['key_status'])}"
+        )
+    except LookupError as exc:
+        _fail(str(exc))
+    finally:
+        svc.close()
+
+
 # ------------------------------------------------------------------ Provider & Slot commands
 @provider_app.command("list")
 def provider_list(as_json: bool = typer.Option(False, "--json")) -> None:
-    """List configured LLM & embedding providers (secrets always masked)."""
+    """List configured LLM & embedding providers with masked key status."""
     svc = _get_service()
     try:
-        rows = svc.store.list_providers(include_secret=False)
+        rows = svc.list_providers_with_status()
         if as_json:
             _print_json(rows)
             return
@@ -703,11 +898,126 @@ def provider_list(as_json: bool = typer.Option(False, "--json")) -> None:
         table.add_column("Kind")
         table.add_column("Base URL")
         table.add_column("API Key (Masked)")
+        table.add_column("Status")
         for p in rows:
-            table.add_row(p["id"], p["kind"], p.get("base_url") or "default", p.get("api_key_masked") or "—")
+            table.add_row(
+                p["id"],
+                p["kind"],
+                p.get("base_url") or "default",
+                p.get("api_key_masked") or "—",
+                _format_key_status(p["key_status"]),
+            )
         console.print(table)
     finally:
         svc.close()
+
+
+@provider_app.command("add")
+def provider_add(
+    provider_id: Annotated[str, typer.Argument(help="Unique provider ID (e.g. my-vllm, deepseek, gemini).")],
+    kind: str = typer.Option(..., "--kind", "-k", help="Adapter kind: openrouter | anthropic | gemini | openai | ollama | lmstudio | openai_compat"),
+    name: str | None = typer.Option(None, "--name", "-n", help="Display name."),
+    base_url: str | None = typer.Option(None, "--base-url", "-u", help="Custom API base URL."),
+    env_var: str | None = typer.Option(None, "--env-var", "-e", help="Environment variable holding the API key."),
+    from_stdin: bool = typer.Option(False, "--stdin", help="Read the API key from stdin."),
+    api_key: str | None = typer.Option(None, "--api-key", help="Raw API key value (prefer --env-var or --stdin)."),
+    header: Annotated[
+        list[str] | None,
+        typer.Option("--header", "-H", help="Extra HTTP header as 'Key=Value' (repeatable)."),
+    ] = None,
+    disabled: bool = typer.Option(False, "--disabled", help="Create or update the provider as disabled."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Add or update an LLM/embedding provider configuration."""
+    svc = _get_service()
+    try:
+        key_ref = _resolve_secret_input(
+            value=api_key,
+            env_var=env_var,
+            from_stdin=from_stdin,
+            prompt_label=f"API key for '{provider_id}'",
+            allow_empty=True,
+        )
+        headers: dict[str, str] | None = None
+        if header:
+            headers = {}
+            for item in header:
+                if "=" not in item:
+                    _fail(f"Invalid --header '{item}'. Expected 'Key=Value'.")
+                k, v = item.split("=", 1)
+                headers[k.strip()] = v.strip()
+        row = svc.upsert_provider(
+            provider_id=provider_id,
+            kind=kind,
+            name=name,
+            base_url=base_url,
+            api_key_ref=key_ref,
+            default_headers=headers,
+            enabled=not disabled,
+        )
+        if as_json:
+            _print_json(row)
+            return
+        console.print(
+            f"[green]Saved provider '{row['id']}'[/green] ({row['kind']}) · "
+            f"status={_format_key_status(row['key_status'])}"
+        )
+    except ValueError as exc:
+        _fail(str(exc))
+    finally:
+        svc.close()
+
+
+@provider_app.command("remove")
+def provider_remove(
+    provider_id: Annotated[str, typer.Argument(help="Provider ID to delete.")],
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Delete a configured provider."""
+    svc = _get_service()
+    try:
+        res = svc.delete_provider(provider_id)
+        if as_json:
+            _print_json(res)
+            return
+        console.print(f"[green]Deleted provider '{provider_id}'[/green]")
+    except LookupError as exc:
+        _fail(str(exc))
+    finally:
+        svc.close()
+
+
+@provider_app.command("set-key")
+def provider_set_key(
+    provider_id: Annotated[str, typer.Argument(help="Provider ID (e.g. gemini, openrouter, openai, anthropic).")],
+    env_var: str | None = typer.Option(None, "--env-var", "-e", help="Reference an environment variable (e.g. GOOGLE_API_KEY)."),
+    from_stdin: bool = typer.Option(False, "--stdin", help="Read the API key from stdin."),
+    value: str | None = typer.Option(None, "--value", "-v", help="Raw API key value (prefer interactive prompt, --stdin, or --env-var)."),
+    test: bool = typer.Option(False, "--test", "-t", help="Test provider connectivity immediately after saving."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Set or update a provider's API key (alias for 'novelcraft key set <provider>')."""
+    key_set(
+        target=provider_id,
+        env_var=env_var,
+        from_stdin=from_stdin,
+        value=value,
+        public_key=None,
+        base_url=None,
+        enable=None,
+        test=test,
+        as_json=as_json,
+    )
+
+
+@provider_app.command("unset-key")
+def provider_unset_key(
+    provider_id: Annotated[str, typer.Argument(help="Provider ID.")],
+    use_env: bool = typer.Option(False, "--use-env", help="Reset a built-in provider back to its default env:VAR binding."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Clear a provider's API key (alias for 'novelcraft key unset <provider>')."""
+    key_unset(target=provider_id, use_env=use_env, as_json=as_json)
 
 
 @provider_app.command("test")
@@ -754,6 +1064,53 @@ def provider_slots(
             table.add_row(r["slot_name"], r.get("node_override") or "*", chain_str)
         console.print(table)
     except ProjectNotFoundError as exc:
+        _fail(str(exc))
+    finally:
+        svc.close()
+
+
+@provider_app.command("set-slot")
+def provider_set_slot(
+    slot_name: Annotated[str, typer.Argument(help="Model slot: planner | drafter | critic | reviser | extractor | embedding")],
+    targets: Annotated[list[str], typer.Argument(help="Ordered fallback targets as 'provider_id/model_id' (e.g. gemini/gemini-4-neon openrouter/anthropic/claude-sonnet-4).")],
+    project: str | None = typer.Option(None, "--project", "-p", help="Optional project ID or slug for project-scoped override."),
+    node_override: str | None = typer.Option(None, "--node-override", help="Optional LangGraph node name override."),
+    context_window: int = typer.Option(128_000, "--context-window", help="Context window tokens for targets."),
+    max_tokens: int = typer.Option(4096, "--max-tokens", help="Max output tokens for targets."),
+    temperature: float | None = typer.Option(None, "--temperature", help="Optional sampling temperature."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Set the ordered Model Slot Fallback Chain (primary → fallback1 → fallback2)."""
+    svc = _get_service()
+    try:
+        chain: list[dict[str, Any]] = []
+        for spec in targets:
+            if "/" not in spec:
+                _fail(f"Invalid target '{spec}'. Expected 'provider_id/model_id'.")
+            pid, mid = spec.split("/", 1)
+            if not pid.strip() or not mid.strip():
+                _fail(f"Invalid target '{spec}'. Expected 'provider_id/model_id'.")
+            chain.append(
+                {
+                    "provider_id": pid.strip(),
+                    "model_id": mid.strip(),
+                    "context_window": context_window,
+                    "max_output_tokens": max_tokens,
+                    "temperature": temperature,
+                }
+            )
+        saved = svc.set_model_slot(
+            slot_name,
+            chain,
+            project_ref=project,
+            node_override=node_override,
+        )
+        if as_json:
+            _print_json(saved)
+            return
+        chain_str = " → ".join(f"{t['provider_id']}/{t['model_id']}" for t in saved["chain"])
+        console.print(f"[green]Updated slot '{saved['slot_name']}'[/green]: {chain_str}")
+    except (LookupError, ValueError) as exc:
         _fail(str(exc))
     finally:
         svc.close()

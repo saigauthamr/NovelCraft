@@ -287,3 +287,130 @@ def test_cli_full_command_surface(tmp_path: Path, monkeypatch: Any) -> None:
     assert runner.invoke(cli_module.app, ["kb", "voice", slug, "--json"]).exit_code == 0
     assert runner.invoke(cli_module.app, ["provider", "list", "--json"]).exit_code == 0
     assert runner.invoke(cli_module.app, ["provider", "slots", "--json"]).exit_code == 0
+
+
+def test_cli_api_key_and_provider_management(tmp_path: Path, monkeypatch: Any) -> None:
+    svc = _make_test_service(tmp_path)
+    monkeypatch.setattr(cli_module, "_SERVICE_FACTORY", lambda: svc)
+    monkeypatch.setattr(svc, "close", lambda: None)
+
+    runner = CliRunner()
+
+    # 1. List keys (providers + langfuse, no raw secrets)
+    r_list = runner.invoke(cli_module.app, ["key", "list", "--json"])
+    assert r_list.exit_code == 0, r_list.output
+    keys = json.loads(r_list.output)
+    targets = {k["target"] for k in keys}
+    assert {"gemini", "openrouter", "openai", "anthropic", "ollama", "lmstudio", "langfuse"} <= targets
+
+    # 2. Set raw key via --value (ensure raw secret is NEVER echoed in stdout)
+    secret_val = "sk-test-super-secret-value-987654"
+    r_set = runner.invoke(cli_module.app, ["key", "set", "gemini", "--value", secret_val, "--json"])
+    assert r_set.exit_code == 0, r_set.output
+    assert secret_val not in r_set.output
+    set_data = json.loads(r_set.output)
+    assert set_data["key_status"] == "active_stored"
+    assert set_data["api_key_masked"] == "sk-t...7654"
+    assert svc.store.get_provider("gemini", include_secret=True)["api_key_ref"] == secret_val  # type: ignore[index]
+
+    # 3. Set key via --stdin (avoids shell history)
+    stdin_secret = "sk-stdin-another-secret-4321"
+    r_stdin = runner.invoke(cli_module.app, ["key", "set", "openai", "--stdin", "--json"], input=stdin_secret + "\n")
+    assert r_stdin.exit_code == 0, r_stdin.output
+    assert stdin_secret not in r_stdin.output
+    assert json.loads(r_stdin.output)["api_key_masked"] == "sk-s...4321"
+
+    # 4. Bind to env var
+    monkeypatch.setenv("CUSTOM_GEMINI_TOKEN", "fake-env-token")
+    r_env = runner.invoke(cli_module.app, ["provider", "set-key", "gemini", "--env-var", "CUSTOM_GEMINI_TOKEN", "--json"])
+    assert r_env.exit_code == 0, r_env.output
+    env_data = json.loads(r_env.output)
+    assert env_data["api_key_masked"] == "env:CUSTOM_GEMINI_TOKEN"
+    assert env_data["key_status"] == "active_env"
+    assert env_data["key_resolved"] is True
+
+    # 5. Unset key and restore default env binding
+    r_unset = runner.invoke(cli_module.app, ["key", "unset", "gemini", "--json"])
+    assert r_unset.exit_code == 0, r_unset.output
+    assert json.loads(r_unset.output)["key_status"] == "unset"
+
+    r_reset = runner.invoke(cli_module.app, ["provider", "unset-key", "gemini", "--use-env", "--json"])
+    assert r_reset.exit_code == 0, r_reset.output
+    assert json.loads(r_reset.output)["api_key_masked"] == "env:GOOGLE_API_KEY"
+
+    # 6. Langfuse key management
+    lf_secret = "sk-lf-secret-token-12345678"
+    r_lf = runner.invoke(
+        cli_module.app,
+        [
+            "key",
+            "set",
+            "langfuse",
+            "--value",
+            lf_secret,
+            "--public-key",
+            "pk-lf-public-12345678",
+            "--base-url",
+            "http://localhost:3000",
+            "--json",
+        ],
+    )
+    assert r_lf.exit_code == 0, r_lf.output
+    assert lf_secret not in r_lf.output
+    lf_data = json.loads(r_lf.output)
+    assert lf_data["enabled"] is True
+    assert lf_data["configured"] is True
+
+    r_lf_clear = runner.invoke(cli_module.app, ["key", "unset", "langfuse", "--json"])
+    assert r_lf_clear.exit_code == 0, r_lf_clear.output
+    assert json.loads(r_lf_clear.output)["configured"] is False
+
+    # 7. Custom provider CRUD + Model Slot Fallback Chain (preserving OpenRouter slashes)
+    r_add = runner.invoke(
+        cli_module.app,
+        [
+            "provider",
+            "add",
+            "local-vllm",
+            "--kind",
+            "openai_compat",
+            "--name",
+            "Local vLLM",
+            "--base-url",
+            "http://localhost:9000/v1",
+            "--env-var",
+            "VLLM_API_KEY",
+            "--header",
+            "X-Client=NovelCraft",
+            "--json",
+        ],
+    )
+    assert r_add.exit_code == 0, r_add.output
+    add_data = json.loads(r_add.output)
+    assert add_data["id"] == "local-vllm"
+    assert add_data["default_headers"] == {"X-Client": "NovelCraft"}
+
+    r_slot = runner.invoke(
+        cli_module.app,
+        [
+            "provider",
+            "set-slot",
+            "drafter",
+            "local-vllm/qwen-32b",
+            "openrouter/anthropic/claude-sonnet-4",
+            "--context-window",
+            "64000",
+            "--json",
+        ],
+    )
+    assert r_slot.exit_code == 0, r_slot.output
+    slot_data = json.loads(r_slot.output)
+    assert slot_data["slot_name"] == "drafter"
+    assert slot_data["chain"][0]["provider_id"] == "local-vllm"
+    assert slot_data["chain"][0]["model_id"] == "qwen-32b"
+    assert slot_data["chain"][1]["provider_id"] == "openrouter"
+    assert slot_data["chain"][1]["model_id"] == "anthropic/claude-sonnet-4"
+
+    r_rm = runner.invoke(cli_module.app, ["provider", "remove", "local-vllm", "--json"])
+    assert r_rm.exit_code == 0, r_rm.output
+    assert json.loads(r_rm.output)["deleted"] is True

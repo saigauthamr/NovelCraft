@@ -74,12 +74,17 @@ Every command supports `--json` for scripting and automation:
 
 ```bash
 uv run novelcraft doctor                              # Check DozerDB, Craft Registry, providers & Langfuse
+uv run novelcraft key list                            # Check masked API key status for all providers & Langfuse
+uv run novelcraft key set gemini --test               # Prompt securely (hidden input) for an API key & test it
+uv run novelcraft key set gemini --env-var GOOGLE_API_KEY  # Or bind to an env var (also supports --stdin / unset)
+uv run novelcraft key set langfuse --public-key pk-lf-... --base-url http://localhost:3000
+uv run novelcraft provider list                       # List providers & key status (also: add, remove, set-key, test)
+uv run novelcraft provider set-slot drafter gemini/gemini-4-neon openrouter/anthropic/claude-sonnet-4
 uv run novelcraft project list                        # List projects (also: create, attach, adopt, next, sync-scan, delete)
 uv run novelcraft scene list <project>                # List scenes (also: create, draft, resume, assemble)
 uv run novelcraft kb search <project> "harbor fog"    # Hybrid HNSW Vector + Lucene Full-Text GraphRAG search
 uv run novelcraft kb continuity <project> -s 5        # Point-in-time StateAssertions as of Scene 5
 uv run novelcraft check path/to/scene.md              # Instant zero-LLM prose habit & vocab check
-uv run novelcraft provider test gemini                # Test provider & discover live models
 ```
 
 ### Option 3: MCP Server (Claude Code, Antigravity, Codex, Cursor)

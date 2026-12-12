@@ -291,6 +291,23 @@ class OperationalStore:
             rows = conn.execute("SELECT * FROM providers ORDER BY name ASC").fetchall()
             return [self._row_to_provider(r, include_secret=include_secret) for r in rows]
 
+    def set_provider_api_key(self, provider_id: str, api_key_ref: str | None) -> dict[str, Any] | None:
+        """Explicitly set, update, or clear (None) a provider's api_key_ref."""
+        now = _utc_now()
+        with self._connect() as conn:
+            cur = conn.execute(
+                "UPDATE providers SET api_key_ref = ?, updated_at = ? WHERE id = ?",
+                (api_key_ref, now, provider_id),
+            )
+            if cur.rowcount == 0:
+                return None
+        if api_key_ref and not api_key_ref.startswith("env:"):
+            try:
+                self.db_path.chmod(0o600)
+            except OSError:
+                pass
+        return self.get_provider(provider_id, include_secret=False)
+
     def delete_provider(self, provider_id: str) -> bool:
         with self._connect() as conn:
             cur = conn.execute("DELETE FROM providers WHERE id = ?", (provider_id,))

@@ -10,12 +10,13 @@ from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.types import Command
 
 from novelcraft import __version__
-from novelcraft.config import AppSettings
+from novelcraft.config import AppSettings, LangfuseConfig, mask_secret, resolve_secret
 from novelcraft.context import ContextPacker
 from novelcraft.craft import CraftRegistry, analyze_prose_habits, inspect_project, run_text_checks
 from novelcraft.domain import (
     Chapter,
     EntityRecord,
+    ModelTarget,
     OwnershipPreset,
     Promise,
     Scene,
@@ -51,6 +52,60 @@ GRAPH_BUILDERS = {
     "adopt_sync": build_adopt_sync_graph,
     "edit_learning": build_edit_learning_graph,
 }
+
+
+VALID_PROVIDER_KINDS = {
+    "openrouter",
+    "anthropic",
+    "gemini",
+    "openai",
+    "ollama",
+    "lmstudio",
+    "openai_compat",
+}
+
+VALID_SLOT_NAMES = {
+    "planner",
+    "drafter",
+    "critic",
+    "reviser",
+    "extractor",
+    "embedding",
+}
+
+LOCAL_PROVIDER_KINDS = {"ollama", "lmstudio"}
+
+
+def _describe_key_status(api_key_ref: str | None, *, kind: str) -> dict[str, Any]:
+    """Return masked-only key resolution metadata without ever exposing raw secrets."""
+    if not api_key_ref:
+        if kind in LOCAL_PROVIDER_KINDS:
+            return {
+                "key_source": "none",
+                "key_resolved": True,
+                "key_status": "not_required",
+                "api_key_masked": None,
+            }
+        return {
+            "key_source": "none",
+            "key_resolved": False,
+            "key_status": "unset",
+            "api_key_masked": None,
+        }
+    if api_key_ref.startswith("env:"):
+        resolved = bool(resolve_secret(api_key_ref))
+        return {
+            "key_source": "env",
+            "key_resolved": resolved,
+            "key_status": "active_env" if resolved else "missing_env",
+            "api_key_masked": mask_secret(api_key_ref),
+        }
+    return {
+        "key_source": "stored",
+        "key_resolved": True,
+        "key_status": "active_stored",
+        "api_key_masked": mask_secret(api_key_ref),
+    }
 
 
 class ProjectNotFoundError(LookupError):
@@ -433,6 +488,187 @@ class NovelCraftService:
             "used_tokens": packed.used_tokens,
             "manifest": packed.manifest,
         }
+
+    # ------------------------------------------------------------------ Providers, API Keys & Slots
+    def list_providers_with_status(self) -> list[dict[str, Any]]:
+        """List all providers with masked keys and live key resolution status (never raw secrets)."""
+        raw_rows = self.store.list_providers(include_secret=True)
+        out: list[dict[str, Any]] = []
+        for row in raw_rows:
+            ref = row.pop("api_key_ref", None)
+            status = _describe_key_status(ref, kind=row["kind"])
+            out.append({**row, **status})
+        return out
+
+    def list_key_statuses(self) -> list[dict[str, Any]]:
+        """Return safe masked status entries for every LLM provider plus Langfuse observability."""
+        items: list[dict[str, Any]] = []
+        for p in self.list_providers_with_status():
+            items.append(
+                {
+                    "target": p["id"],
+                    "name": p["name"],
+                    "category": "provider",
+                    "kind": p["kind"],
+                    "source": p["key_source"],
+                    "masked": p["api_key_masked"],
+                    "resolved": p["key_resolved"],
+                    "status": p["key_status"],
+                }
+            )
+        lf = self.store.load_langfuse_config(fallback=self.settings.langfuse_from_env())
+        lf_status = _describe_key_status(lf.secret_key_ref, kind="langfuse")
+        items.append(
+            {
+                "target": "langfuse",
+                "name": "Langfuse v3",
+                "category": "observability",
+                "kind": "langfuse",
+                "source": lf_status["key_source"],
+                "masked": lf_status["api_key_masked"],
+                "public_key_masked": mask_secret(lf.public_key),
+                "base_url": lf.base_url,
+                "enabled": lf.enabled,
+                "resolved": lf.is_configured(),
+                "status": "active" if lf.is_configured() else ("disabled" if not lf.enabled else lf_status["key_status"]),
+            }
+        )
+        return items
+
+    def upsert_provider(
+        self,
+        *,
+        provider_id: str,
+        kind: str,
+        name: str | None = None,
+        base_url: str | None = None,
+        api_key_ref: str | None = None,
+        default_headers: dict[str, str] | None = None,
+        enabled: bool = True,
+    ) -> dict[str, Any]:
+        if kind not in VALID_PROVIDER_KINDS:
+            raise ValueError(f"Unsupported provider kind '{kind}'. Valid: {sorted(VALID_PROVIDER_KINDS)}")
+        existing = self.store.get_provider(provider_id, include_secret=True)
+        merged_headers = default_headers if default_headers is not None else (
+            existing.get("default_headers", {}) if existing else {}
+        )
+        self.store.upsert_provider(
+            provider_id=provider_id,
+            name=name or (existing["name"] if existing else provider_id),
+            kind=kind,
+            base_url=base_url if base_url is not None else (existing.get("base_url") if existing else None),
+            api_key_ref=api_key_ref,
+            default_headers=merged_headers,
+            enabled=enabled,
+        )
+        if api_key_ref and not api_key_ref.startswith("env:"):
+            try:
+                self.store.db_path.chmod(0o600)
+            except OSError:
+                pass
+        return self._get_provider_with_status(provider_id)
+
+    def delete_provider(self, provider_id: str) -> dict[str, Any]:
+        deleted = self.store.delete_provider(provider_id)
+        if not deleted:
+            raise LookupError(f"Provider '{provider_id}' not found")
+        return {"deleted": True, "provider_id": provider_id}
+
+    def set_provider_key(self, provider_id: str, api_key_ref: str) -> dict[str, Any]:
+        """Set a raw API key or ``env:VAR_NAME`` reference for an existing provider."""
+        cleaned = api_key_ref.strip()
+        if not cleaned:
+            raise ValueError("API key value cannot be empty")
+        if cleaned.startswith("env:") and not cleaned[4:].strip():
+            raise ValueError("Environment variable name after 'env:' cannot be empty")
+        updated = self.store.set_provider_api_key(provider_id, cleaned)
+        if updated is None:
+            raise LookupError(f"Provider '{provider_id}' not found")
+        return self._get_provider_with_status(provider_id)
+
+    def unset_provider_key(self, provider_id: str, *, reset_to_env: bool = False) -> dict[str, Any]:
+        """Clear a provider's API key, or restore its built-in default ``env:VAR`` reference."""
+        existing = self.store.get_provider(provider_id, include_secret=False)
+        if existing is None:
+            raise LookupError(f"Provider '{provider_id}' not found")
+        new_ref: str | None = None
+        if reset_to_env:
+            presets = {p.id: p.api_key_ref for p in default_provider_presets(self.settings)}
+            new_ref = presets.get(provider_id)
+        self.store.set_provider_api_key(provider_id, new_ref)
+        return self._get_provider_with_status(provider_id)
+
+    def _get_provider_with_status(self, provider_id: str) -> dict[str, Any]:
+        raw = self.store.get_provider(provider_id, include_secret=True)
+        if raw is None:
+            raise LookupError(f"Provider '{provider_id}' not found")
+        ref = raw.pop("api_key_ref", None)
+        return {**raw, **_describe_key_status(ref, kind=raw["kind"])}
+
+    def set_model_slot(
+        self,
+        slot_name: str,
+        chain: list[dict[str, Any]],
+        *,
+        project_ref: str | None = None,
+        node_override: str | None = None,
+    ) -> dict[str, Any]:
+        if slot_name not in VALID_SLOT_NAMES:
+            raise ValueError(f"Unknown slot '{slot_name}'. Valid: {sorted(VALID_SLOT_NAMES)}")
+        if not chain:
+            raise ValueError("Fallback chain must contain at least one provider/model target")
+        validated: list[dict[str, Any]] = []
+        for entry in chain:
+            mt = ModelTarget.model_validate(entry)
+            if self.store.get_provider(mt.provider_id, include_secret=False) is None:
+                raise LookupError(f"Provider '{mt.provider_id}' is not configured")
+            validated.append(mt.model_dump())
+        pid = self.resolve_project(project_ref)["id"] if project_ref else None
+        return self.store.set_model_slot(
+            slot_name=slot_name,
+            chain=validated,
+            node_override=node_override,
+            project_id=pid,
+        )
+
+    def configure_langfuse(
+        self,
+        *,
+        secret_key_ref: str | None = None,
+        public_key: str | None = None,
+        base_url: str | None = None,
+        enabled: bool | None = None,
+    ) -> dict[str, Any]:
+        current = self.store.load_langfuse_config(fallback=self.settings.langfuse_from_env())
+        new_cfg = LangfuseConfig(
+            enabled=current.enabled if enabled is None else enabled,
+            public_key=public_key if public_key is not None else current.public_key,
+            secret_key_ref=secret_key_ref if secret_key_ref is not None else current.secret_key_ref,
+            base_url=base_url if base_url is not None else current.base_url,
+        )
+        self.store.save_langfuse_config(new_cfg)
+        if new_cfg.secret_key_ref and not new_cfg.secret_key_ref.startswith("env:"):
+            try:
+                self.store.db_path.chmod(0o600)
+            except OSError:
+                pass
+        self.observability = ObservabilityManager(new_cfg)
+        return new_cfg.to_safe_dict()
+
+    def clear_langfuse_keys(self, *, reset_to_env: bool = False) -> dict[str, Any]:
+        if reset_to_env:
+            new_cfg = self.settings.langfuse_from_env()
+        else:
+            current = self.store.load_langfuse_config(fallback=self.settings.langfuse_from_env())
+            new_cfg = LangfuseConfig(
+                enabled=False,
+                public_key=None,
+                secret_key_ref=None,
+                base_url=current.base_url,
+            )
+        self.store.save_langfuse_config(new_cfg)
+        self.observability = ObservabilityManager(new_cfg)
+        return new_cfg.to_safe_dict()
 
     async def test_provider(self, provider_id: str) -> dict[str, Any]:
         raw = self.store.get_provider(provider_id, include_secret=True)
